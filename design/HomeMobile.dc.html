@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B5BFF}a:hover{color:#0B1026}
+.aura{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:au 16s ease-in-out infinite alternate}
+.hop{display:inline-block;color:#8FA4FF;animation:hop 3.2s cubic-bezier(.3,1.5,.5,1) infinite}
+.tile .obj{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tile:hover .obj,.tile:focus-visible .obj{transform:translateY(-8px) rotate(-4deg) scale(1.05)}
+.tile:active{transform:scale(.97)}
+.swing{transform-origin:50% 0;animation:swing 2.8s ease-in-out infinite}
+.peek{animation:peek 3s ease-in-out infinite}
+.stamp{animation:stamp .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes au{to{transform:translate(10%,8%) scale(1.2)}}
+@keyframes hop{0%,40%,100%{transform:translateY(-8px) rotate(14deg)}55%{transform:translateY(-16px) rotate(22deg)}70%{transform:translateY(-8px) rotate(14deg)}}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes peek{0%,100%{transform:translateY(12px)}50%{transform:translateY(0)}}
+@keyframes stamp{0%{transform:scale(2) rotate(-16deg)}100%{transform:scale(1) rotate(-4deg)}}
+@media (prefers-reduced-motion: reduce){.aura,.hop,.swing,.peek,.stamp{animation:none}.tile .obj{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2000px; box-sizing: border-box; position: relative; overflow: hidden; background: #F6F7FB; color: #0B1026; font-family: 'Montserrat', sans-serif; display: flex; flex-direction: column">
+<div class="aura" style="left: -120px; top: 640px; width: 360px; height: 300px; background: #CFDAFF; opacity: .8"></div>
+
+<header style="position: relative; display: flex; justify-content: space-between; align-items: center; padding: 14px 18px">
+<span style="font-weight: 900; font-size: 17px; letter-spacing: -.04em">Proudly Pe<span style="display: inline-block; color: #3B5BFF; transform: translateY(-3px) rotate(14deg)">c</span>uliar</span>
+<a href="https://instagram.com/" aria-label="Proudly Peculiar on Instagram" style="width: 44px; height: 44px; display: grid; place-items: center; color: #0B1026"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+</header>
+
+<section style="position: relative; margin: 4px 10px 0; border-radius: 28px; background: #0B1026; color: #fff; overflow: hidden; padding: 46px 22px 30px">
+<div class="aura" style="left: 10%; top: -120px; width: 300px; height: 220px; background: #3B5BFF; opacity: .75"></div>
+<div class="aura" style="right: -80px; bottom: -60px; width: 220px; height: 180px; background: #2E7DFF; opacity: .35; animation-delay: -5s"></div>
+<p style="position: relative; margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.2); border-radius: 99px; padding: 6px 12px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #8FA4FF"></span>For the peculiar people</p>
+<h1 style="position: relative; margin: 22px 0 0; font-weight: 900; font-size: 52px; line-height: .92; letter-spacing: -.055em">Proudly<br>Pe<span class="hop">c</span>uliar<br><span style="font-size: 15px; font-weight: 700; letter-spacing: .5em; color: rgba(255,255,255,.6)">PLACE</span></h1>
+<p style="position: relative; margin: 20px 0 0; font-size: 16px; line-height: 1.6; font-weight: 500; color: rgba(255,255,255,.8)">A little corner of the internet for counting blessings, keeping memories and being kind to yourself.</p>
+<a href="PPGB.dc.html" style="position: relative; margin-top: 24px; display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 8px 0 22px; background: #fff; color: #0B1026; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 99px">Make your 2026 board <span style="width: 40px; height: 40px; border-radius: 50%; background: #3B5BFF; color: #fff; display: grid; place-items: center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span></a>
+<p style="position: relative; margin: 16px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; color: rgba(255,255,255,.55); text-align: center">GRATITUDE · MEMORIES · SELF-CARE</p>
+</section>
+
+<section style="position: relative; padding: 36px 18px 0">
+<p style="margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #4A5068">PICK A THING</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a class="tile" href="PPGB.dc.html" style="height: 236px; background: #fff; border: 1px solid #E4E7F0; border-radius: 22px; text-decoration: none; color: #0B1026; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #4A5068"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1FB57A"></span>OPEN</span>
+<div class="obj" style="width: 120px; height: 140px; align-self: center"><dc-import name="ObjBoard" hint-size="120px,140px"></dc-import></div>
+<span style="font-weight: 800; font-size: 15px; letter-spacing: -.02em">Gratitude Board</span>
+</a>
+<a class="tile" href="GratitudeJar.dc.html" style="height: 236px; background: #fff; border: 1px solid #E4E7F0; border-radius: 22px; text-decoration: none; color: #0B1026; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #4A5068"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1FB57A"></span>OPEN</span>
+<div class="obj" style="width: 120px; height: 140px; align-self: center"><dc-import name="ObjJar" hint-size="120px,140px"></dc-import></div>
+<span style="font-weight: 800; font-size: 15px; letter-spacing: -.02em">Gratitude Jar</span>
+</a>
+
+<div style="position: relative; height: 270px; background: #fff; border: 1px solid #E4E7F0; border-radius: 22px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden">
+<div class="peek" style="position: absolute; left: 50%; top: 18px; margin-left: -46px; width: 92px; height: 108px"><dc-import name="ObjDateJar" hint-size="92px,108px"></dc-import></div>
+<div style="position: absolute; left: 50%; top: 0; height: 140px; width: 10px; margin-left: -5px; background: #3B5BFF"></div>
+<div style="position: absolute; top: 74px; left: 0; right: 0; height: 10px; background: #3B5BFF"></div>
+<svg viewBox="0 0 80 50" width="60" height="38" style="position: absolute; top: 60px; left: 50%; margin-left: -30px" aria-hidden="true"><path d="M40 25 C20 2 4 8 10 22 C14 30 30 28 40 25 C50 28 66 30 70 22 C76 8 60 2 40 25 Z" fill="#3B5BFF"></path><circle cx="40" cy="25" r="6" fill="#2A47E0"></circle></svg>
+<div class="swing" style="position: absolute; top: 84px; right: 12px; background: #0B1026; color: #fff; border-radius: 8px; padding: 5px 8px; text-align: center"><strong style="display: block; font-weight: 900; font-size: 18px; line-height: 1">{{daysLeft}}</strong><span style="font-size: 9px; font-weight: 700; letter-spacing: .12em">DAYS</span></div>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #4A5068">JAN 14</span>
+<span style="margin-top: 2px; font-weight: 800; font-size: 15px; letter-spacing: -.02em">Solo Date Jar</span>
+<div style="margin-top: 10px">
+<sc-if value="{{soloOn}}" hint-placeholder-val="{{ false }}"><span class="stamp" style="display: inline-block; border: 2px solid #3B5BFF; color: #3B5BFF; border-radius: 99px; font-weight: 800; font-size: 12px; padding: 9px 12px; transform: rotate(-4deg)">We'll ping you</span></sc-if>
+<sc-if value="{{soloOff}}" hint-placeholder-val="{{ true }}"><button onClick="{{notifySolo}}" style="width: 100%; min-height: 44px; background: #0B1026; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer">Notify me</button></sc-if>
+</div>
+</div>
+
+<div style="position: relative; height: 270px; background: #0B1026; color: #fff; border-radius: 22px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden">
+<div style="position: absolute; left: 50%; top: -40px; width: 180px; height: 140px; margin-left: -90px; border-radius: 50%; background: #3B5BFF; filter: blur(40px); opacity: .6"></div>
+<div class="peek" style="position: absolute; left: 50%; top: -6px; margin-left: -56px; width: 112px; height: 130px"><dc-import name="ObjMag" hint-size="112px,130px"></dc-import></div>
+<div style="position: absolute; left: 0; right: 0; top: 96px; bottom: 0; background: #0B1026; clip-path: polygon(0 0, 50% 20%, 100% 0, 100% 100%, 0 100%)"></div>
+<span style="position: absolute; top: 104px; left: 50%; margin-left: -20px; width: 40px; height: 40px; border-radius: 50%; background: #3B5BFF; display: grid; place-items: center; font-weight: 900; font-size: 13px; letter-spacing: -.04em; box-shadow: 0 0 20px rgba(59,91,255,.6)">pp</span>
+<span style="position: relative; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: rgba(255,255,255,.6)">LATE JAN</span>
+<span style="position: relative; margin-top: 2px; font-weight: 800; font-size: 15px; letter-spacing: -.02em">Cover Story</span>
+<div style="position: relative; margin-top: 10px">
+<sc-if value="{{coverOn}}" hint-placeholder-val="{{ false }}"><span class="stamp" style="display: inline-block; border: 2px solid #8FA4FF; color: #8FA4FF; border-radius: 99px; font-weight: 800; font-size: 12px; padding: 9px 12px; transform: rotate(-4deg)">We'll ping you</span></sc-if>
+<sc-if value="{{coverOff}}" hint-placeholder-val="{{ true }}"><button onClick="{{notifyCover}}" style="width: 100%; min-height: 44px; background: #fff; color: #0B1026; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; cursor: pointer">Notify me</button></sc-if>
+</div>
+</div>
+</div>
+<a href="#" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 18px; background: #fff; border: 1px solid #E4E7F0; border-radius: 99px; text-decoration: none; color: #0B1026; font-weight: 700; font-size: 15px">More resources <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3B5BFF" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></a>
+</section>
+
+<section style="position: relative; padding: 64px 18px 0">
+<p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #3B5BFF">WHO WE ARE</p>
+<h2 style="margin: 10px 0 0; font-weight: 900; font-size: 34px; letter-spacing: -.05em; line-height: 1">Grateful, out loud.</h2>
+<div style="position: relative; height: 236px; margin-top: 26px">
+<div style="position: absolute; left: 0; top: 10px; width: 186px; background: #fff; padding: 8px 8px 28px; box-shadow: 0 14px 30px rgba(11,16,38,.14); transform: rotate(-4deg)"><div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #E4EAFF; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #4A5068">Community photo</div></div>
+<div style="position: absolute; right: 0; top: 36px; width: 168px; background: #fff; padding: 8px 8px 28px; box-shadow: 0 14px 30px rgba(11,16,38,.14); transform: rotate(5deg)"><div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #E4EAFF; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #4A5068">Community photo</div></div>
+</div>
+<p style="margin: 22px 0 0; font-size: 16px; line-height: 1.65; font-weight: 500; color: #4A5068">We're a community of people learning to be grateful out loud — to notice the small mercies, celebrate each other, and be unapologetically ourselves.</p>
+<p style="margin: 8px 0 0; font-size: 12px; font-weight: 600; color: #3B5BFF">Draft. Swap in the client's words.</p>
+<a href="https://instagram.com/" style="margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 20px; background: #0B1026; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; border-radius: 99px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>Follow @[IG HANDLE]</a>
+</section>
+
+<footer style="position: relative; margin-top: auto; padding: 64px 18px 36px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E4E7F0">
+<span style="font-weight: 900; font-size: 15px; letter-spacing: -.04em">Proudly Pe<span style="display: inline-block; color: #3B5BFF; transform: translateY(-3px) rotate(14deg)">c</span>uliar</span>
+<span style="font-size: 12px; font-weight: 600; color: #4A5068">proudlypeculiar.org</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2000}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const open = new Date(2027, 0, 14);
+const days = Math.max(0, Math.ceil((open - new Date()) / 86400000));
+return {
+daysLeft: days,
+soloOn: !!s.solo, soloOff: !s.solo,
+coverOn: !!s.cover, coverOff: !s.cover,
+notifySolo: () => this.setState({ solo: true }),
+notifyCover: () => this.setState({ cover: true })
+};
+}
+}
+</script>
+</body>
+</html>

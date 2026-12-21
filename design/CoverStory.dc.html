@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover Story flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8FA4FF}a:hover{color:#fff}
+.aura{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:au 18s ease-in-out infinite alternate}
+.curl{transform-origin:100% 100%;animation:curl 3.6s ease-in-out infinite}
+.turn{transform-origin:0 50%;animation:turn 3.6s ease-in-out infinite}
+@keyframes au{to{transform:translate(8%,6%) scale(1.18)}}
+@keyframes curl{0%,30%,100%{width:40px;height:40px}55%{width:100px;height:100px}}
+@keyframes turn{0%,62%{transform:perspective(1400px) rotateY(0);opacity:0}64%{opacity:1}90%{transform:perspective(1400px) rotateY(-178deg);opacity:1}100%{transform:perspective(1400px) rotateY(-178deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.aura,.curl,.turn{animation:none}.turn{opacity:0}}
+</style>
+</helmet>
+<div style="width: 1760px; height: 1100px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B1026; color: #fff; font-family: 'Montserrat', sans-serif; padding: 40px">
+<div class="aura" style="right: 10%; top: -320px; width: 900px; height: 520px; background: #3B5BFF; opacity: .5"></div>
+<div style="position: relative">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .22em; color: #8FA4FF">COVER STORY · PHASE 2 · THE PAID ONE</p>
+<h1 style="margin: 10px 0 0; font-weight: 900; font-size: 46px; letter-spacing: -.05em; line-height: 1">A magazine about one person, written by everyone who loves them.</h1>
+</div>
+<div style="position: relative; display: flex; gap: 40px; margin-top: 26px; align-items: flex-start">
+
+<div style="flex: none; width: 406px; display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">1</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Start an issue</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">The organiser sets the cover. The invite link prints out like a ticket.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #fff; border-radius: 46px; overflow: hidden; background: #fff; color: #0B1026; display: flex; flex-direction: column; gap: 14px; padding: 30px 22px 22px; box-sizing: border-box">
+<h2 style="margin: 0; font-weight: 900; font-size: 28px; letter-spacing: -.05em">New issue</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">WHO'S IT FOR?<input value="Ada Okafor" style="min-height: 48px; padding: 0 14px; border: 1px solid #E4E7F0; border-radius: 14px; background: #F6F7FB; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0; color: #0B1026"></label>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">THE OCCASION</span><div style="display: flex; flex-wrap: wrap; gap: 6px">
+<button aria-pressed="true" style="min-height: 40px; padding: 0 14px; background: #0B1026; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px">Farewell</button><button aria-pressed="false" style="min-height: 40px; padding: 0 14px; background: #F6F7FB; color: #0B1026; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px">Birthday</button><button aria-pressed="false" style="min-height: 40px; padding: 0 14px; background: #F6F7FB; color: #0B1026; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px">Wedding</button><button aria-pressed="false" style="min-height: 40px; padding: 0 14px; background: #F6F7FB; color: #0B1026; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px">Love story</button>
+</div></div>
+<div style="display: flex; gap: 12px; align-items: stretch">
+<div data-picture-slot style="width: 108px; aspect-ratio: 3 / 4; background: #E4EAFF; border-radius: 12px; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 700; color: #4A5068">Cover photo</div>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">COVER LINES<textarea rows="4" style="flex: 1; padding: 10px 12px; border: 1px solid #E4E7F0; border-radius: 14px; background: #F6F7FB; resize: none; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0; line-height: 1.45; color: #0B1026">The girl who made Lagos feel like home. 14 friends tell all.</textarea></label>
+</div>
+<div style="margin-top: auto; position: relative; background: #F6F7FB; border: 1px dashed #B9C1DB; border-radius: 16px; padding: 14px 14px 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div style="min-width: 0"><span style="display: block; font-size: 10px; font-weight: 800; letter-spacing: .18em; color: #4A5068">INVITE LINK</span><span style="display: block; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">proudlypeculiar.org/i/ada-farewell</span></div>
+<button style="flex: none; min-height: 40px; padding: 0 14px; background: #0B1026; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px">Copy</button>
+</div>
+<button style="min-height: 54px; background: #3B5BFF; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px">Share on WhatsApp</button>
+</div>
+</div>
+
+<div style="flex: none; width: 406px; display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">2</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Friends write in</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">No account needed. A letter, up to 3 photos, send. It drops into the press tray.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #fff; border-radius: 46px; overflow: hidden; background: #fff; color: #0B1026; display: flex; flex-direction: column; gap: 14px; padding: 30px 22px 22px; box-sizing: border-box">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 44px; height: 58px; flex: none; background: #0B1026; border-radius: 4px; display: grid; place-items: center; font-weight: 900; font-size: 11px; color: #fff; letter-spacing: -.03em; transform: rotate(-5deg); box-shadow: 0 6px 14px rgba(59,91,255,.4)">CS</span><div><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">YOU'RE WRITING FOR</span><span style="font-weight: 900; font-size: 20px; letter-spacing: -.04em">Ada's farewell issue</span></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">YOUR NAME<input value="Tobi" style="min-height: 48px; padding: 0 14px; border: 1px solid #E4E7F0; border-radius: 14px; background: #F6F7FB; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0; color: #0B1026"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">YOUR LETTER<textarea rows="6" style="padding: 12px 14px; border: 1px solid #E4E7F0; border-radius: 14px; background: #F6F7FB; line-height: 1.6; resize: none; font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0; color: #0B1026">Ada, you were the first person to learn my name at work. You fed half the office every Friday. Canada isn't ready for you.</textarea></label>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">PHOTOS · UP TO 3</span><div style="display: flex; gap: 8px">
+<div data-picture-slot style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; background: #E4EAFF; border-radius: 12px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #4A5068">Photo</div>
+<div data-picture-slot style="flex: 1; min-width: 0; aspect-ratio: 1 / 1; background: #E4EAFF; border-radius: 12px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #4A5068">Photo</div>
+<button aria-label="Add a photo" style="flex: 1; min-width: 0; padding: 0; aspect-ratio: 1 / 1; border: 1.5px dashed #B9C1DB; border-radius: 12px; background: transparent; font-size: 24px; font-weight: 500; color: #4A5068">+</button>
+</div></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #4A5068">SECTION (OPTIONAL)<select style="min-height: 48px; padding: 0 12px; border: 1px solid #E4E7F0; border-radius: 14px; background: #F6F7FB; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0; color: #0B1026"><option>The work crew</option><option>Church family</option><option>Uni gang</option></select></label>
+<button style="margin-top: auto; min-height: 56px; background: #0B1026; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px">Send to the press</button>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">3</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">The flipbook</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">Pages lay themselves out. Grab a corner and it curls; let go and it turns.</p></div>
+<div style="position: relative; display: flex; height: 520px; box-shadow: 0 30px 60px rgba(0,0,0,.5)">
+<div style="flex: 1; position: relative; background: #1A2150; color: #fff; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden">
+<div data-picture-slot style="position: absolute; inset: 0; background: #1A2150; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.6)">Cover photo</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(transparent, rgba(11,16,38,.85)); pointer-events: none"></div>
+<span style="position: relative; font-weight: 900; font-size: 58px; line-height: .86; letter-spacing: -.06em">Cover<br>Story<span style="color: #3B5BFF">.</span></span>
+<span style="position: relative; margin-top: 10px; font-size: 10px; font-weight: 700; letter-spacing: .22em; color: rgba(255,255,255,.75)">THE ADA ISSUE · FAREWELL 2027</span>
+<div style="position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 800; font-size: 24px; line-height: 1.1; letter-spacing: -.04em">The girl who made Lagos feel like home</span>
+<span style="align-self: flex-start; background: #3B5BFF; font-weight: 800; font-size: 12px; padding: 5px 11px; border-radius: 99px">14 friends tell all</span>
+</div>
+</div>
+<div style="width: 2px; background: linear-gradient(#0B1026, #4A5068, #0B1026)"></div>
+<div style="flex: 1; position: relative; background: #fff; color: #0B1026; padding: 30px 28px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+<span style="font-size: 10px; font-weight: 700; letter-spacing: .22em; color: #3B5BFF">THE WORK CREW · PAGE 4</span>
+<span style="font-weight: 900; font-size: 52px; line-height: .9; letter-spacing: -.06em">Tobi</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.65; font-weight: 500; color: #4A5068">Ada, you were the first person to learn my name at work. You fed half the office every Friday. Canada isn't ready for you.</p>
+<div style="margin-top: auto; display: flex; gap: 10px">
+<div data-picture-slot style="flex: 1; aspect-ratio: 1 / 1; background: #E4EAFF; border: 5px solid #fff; box-shadow: 0 4px 12px rgba(11,16,38,.18); transform: rotate(-3deg); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #4A5068">Photo</div>
+<div data-picture-slot style="flex: 1; aspect-ratio: 1 / 1; background: #E4EAFF; border: 5px solid #fff; box-shadow: 0 4px 12px rgba(11,16,38,.18); transform: rotate(2deg); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #4A5068">Photo</div>
+</div>
+<div class="curl" style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; background: linear-gradient(315deg, #0B1026 0 50%, #E4E7F0 50% 62%, #fff 100%); box-shadow: -3px -3px 6px rgba(0,0,0,.12)"></div>
+</div>
+<div class="turn" style="position: absolute; left: 50%; top: 0; width: 50%; height: 100%; background: linear-gradient(90deg, #E4E7F0, #fff); box-shadow: 0 0 20px rgba(0,0,0,.25); pointer-events: none"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.75)"><span style="height: 52px; border-radius: 6px; background: #1A2150; box-shadow: 0 0 0 1px rgba(255,255,255,.2)"></span>Cover</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.75)"><span style="height: 52px; border-radius: 6px; background: #fff"></span>Intro letter</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.75)"><span style="height: 52px; border-radius: 6px; background: #3B5BFF"></span>Section: work</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: #fff"><span style="height: 52px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 3px #8FA4FF"></span>Tobi · p4</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.75)"><span style="height: 52px; border-radius: 6px; background: #fff"></span>Kemi · p5</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.75)"><span style="height: 52px; border-radius: 6px; background: #E4EAFF"></span>Photo spread</div>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #fff; color: #0B1026; padding: 12px 12px 12px 24px; border-radius: 99px">
+<span style="font-weight: 700; font-size: 15px">Free to make. Publish the flipbook + PDF for <span style="color: #3B5BFF">[PRICE]</span>.</span>
+<div style="display: flex; gap: 8px"><button style="min-height: 46px; padding: 0 16px; background: transparent; color: #0B1026; border: 1px solid #E4E7F0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px">Preview PDF</button><button style="min-height: 46px; padding: 0 20px; background: #0B1026; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px">Publish this issue</button></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1760,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

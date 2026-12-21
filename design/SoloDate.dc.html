@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solo Date Jar flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B5BFF}a:hover{color:#0B1026}
+.aura{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:au 18s ease-in-out infinite alternate}
+.shake{transform-origin:50% 90%;animation:shake 3s ease-in-out infinite}
+.unfurl{transform-origin:50% 0;animation:unfurl .7s cubic-bezier(.2,1.5,.4,1) both}
+.burst{animation:burst 2.4s ease-out infinite}
+@keyframes au{to{transform:translate(8%,6%) scale(1.18)}}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}64%{transform:rotate(-8deg)}68%{transform:rotate(8deg)}72%{transform:rotate(-6deg)}76%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+@keyframes unfurl{0%{transform:scaleY(.08) rotate(-6deg)}100%{transform:scaleY(1) rotate(-1deg)}}
+@keyframes burst{0%{transform:scale(.3);opacity:1}70%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+@media (prefers-reduced-motion: reduce){.aura,.shake,.unfurl,.burst{animation:none}}
+</style>
+</helmet>
+<div style="width: 1400px; height: 1100px; box-sizing: border-box; position: relative; overflow: hidden; background: #F6F7FB; color: #0B1026; font-family: 'Montserrat', sans-serif; padding: 40px">
+<div class="aura" style="right: -200px; top: -240px; width: 760px; height: 480px; background: #FFD6EC; opacity: .9"></div>
+<div style="position: relative">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .22em; color: #3B5BFF">SOLO DATE JAR · PHASE 2 · OPENS JAN 14</p>
+<h1 style="margin: 10px 0 0; font-weight: 900; font-size: 46px; letter-spacing: -.05em; line-height: 1">Take yourself out. The jar picks where.</h1>
+</div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 26px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">1</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Shake it</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">Shake the phone, tap or swipe up. The scrolls rattle and the lid pops.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #fff; display: flex; flex-direction: column">
+<h2 style="margin: 38px 24px 0; font-weight: 900; font-size: 30px; letter-spacing: -.05em; line-height: 1">Fancy a date<br>with yourself?</h2>
+<div style="height: 380px; display: grid; place-items: center; margin-top: 10px"><div class="shake" style="width: 280px; height: 336px"><dc-import name="ObjDateJar" hint-size="280px,336px"></dc-import></div></div>
+<div style="margin: 0 24px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #F6F7FB; border-radius: 99px; padding: 6px 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7FA0FF"></span>Get outside</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #F6F7FB; border-radius: 99px; padding: 6px 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4FD9A0"></span>Make something</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #F6F7FB; border-radius: 99px; padding: 6px 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FFD84D"></span>Treat yourself</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; background: #F6F7FB; border-radius: 99px; padding: 6px 10px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 1.5px solid #0B1026; box-sizing: border-box"></span>Learn a thing</span>
+</div>
+<p style="margin: 8px 24px 0; font-size: 12px; font-weight: 600; color: #4A5068">Placeholder categories until the client confirms.</p>
+<a href="#idea" style="margin: auto 24px 24px; min-height: 56px; display: grid; place-items: center; background: #0B1026; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 99px">Shake for a date</a>
+</div>
+</div>
+
+<div id="idea" style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">2</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">It unfurls</strong><span style="font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #fff; background: #3B5BFF; border-radius: 99px; padding: 4px 9px">TRY IT</span></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">One scroll bursts out like a pack opening and unrolls. Put it back and another jumps out.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #0B1026; color: #fff; display: flex; flex-direction: column; position: relative">
+<div style="position: absolute; left: 50%; top: 80px; width: 340px; height: 300px; margin-left: -170px; border-radius: 50%; background: #3B5BFF; filter: blur(70px); opacity: .45"></div>
+<svg class="burst" viewBox="0 0 300 300" width="360" height="360" style="position: absolute; left: 50%; top: 60px; margin-left: -180px" aria-hidden="true"><g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M150 20 V56"></path><path d="M150 244 V280"></path><path d="M20 150 H56"></path><path d="M244 150 H280"></path><path d="M58 58 L84 84"></path><path d="M216 216 L242 242"></path><path d="M242 58 L216 84"></path><path d="M84 216 L58 242"></path></g></svg>
+<sc-for list="{{shown}}" as="d" hint-placeholder-count="1">
+<div class="unfurl" style="position: relative; margin: 110px 30px 0; background: #fff; color: #0B1026; padding: 34px 22px 30px">
+<span style="position: absolute; left: -10px; right: -10px; top: -12px; height: 20px; border-radius: 10px; background: {{d.color}}; box-shadow: inset 0 -3px 0 rgba(11,16,38,.15)"></span>
+<span style="position: absolute; left: -10px; right: -10px; bottom: -12px; height: 20px; border-radius: 10px; background: {{d.color}}; box-shadow: inset 0 -3px 0 rgba(11,16,38,.15)"></span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #4A5068"><span style="width: 9px; height: 9px; border-radius: 50%; background: {{d.color}}; box-shadow: 0 0 0 1.5px #0B1026"></span>{{d.cat}}</span>
+<p style="margin: 14px 0 0; font-weight: 900; font-size: 27px; letter-spacing: -.045em; line-height: 1.1">{{d.idea}}</p>
+<p style="margin: 12px 0 0; font-size: 14px; font-weight: 600; color: #3B5BFF">{{d.tip}}</p>
+</div>
+</sc-for>
+<div style="position: relative; margin: auto 24px 24px; display: flex; flex-direction: column; gap: 10px">
+<a href="#log" style="min-height: 56px; display: grid; place-items: center; background: #fff; color: #0B1026; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 99px">It's a date</a>
+<button onClick="{{next}}" style="min-height: 52px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer">Put it back, pull another</button>
+</div>
+</div>
+</div>
+
+<div id="log" style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">3</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Log it</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">Come back afterwards: a photo or two and a few lines. Past dates stack up like ticket stubs.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #fff; display: flex; flex-direction: column">
+<p style="margin: 34px 24px 0; font-size: 11px; font-weight: 700; letter-spacing: .18em; color: #4A5068">GET OUTSIDE · 18 JAN</p>
+<h2 style="margin: 8px 24px 0; font-weight: 900; font-size: 28px; letter-spacing: -.05em; line-height: 1.05">Sunrise somewhere new</h2>
+<div style="position: relative; height: 196px; margin: 20px 24px 0">
+<div style="position: absolute; left: 0; top: 10px; width: 170px; background: #fff; padding: 7px 7px 24px; box-shadow: 0 10px 22px rgba(11,16,38,.16); transform: rotate(-5deg)"><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #E4EAFF; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #4A5068">Your photo</div></div>
+<div style="position: absolute; right: 0; top: 30px; width: 150px; background: #fff; padding: 7px 7px 24px; box-shadow: 0 10px 22px rgba(11,16,38,.16); transform: rotate(6deg)"><div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; background: #E4EAFF; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #4A5068">Your photo</div></div>
+</div>
+<p style="margin: 18px 24px 0; font-size: 15px; line-height: 1.65; font-weight: 500; color: #0B1026">Woke up at 5 and walked to the hill behind the estate. Nobody else was there. Felt like the sky did it just for me.</p>
+<div style="margin: 16px 24px 0; display: flex; gap: 6px" role="img" aria-label="Rated 4 of 5"><span style="width: 34px; height: 8px; border-radius: 4px; background: #3B5BFF"></span><span style="width: 34px; height: 8px; border-radius: 4px; background: #3B5BFF"></span><span style="width: 34px; height: 8px; border-radius: 4px; background: #3B5BFF"></span><span style="width: 34px; height: 8px; border-radius: 4px; background: #3B5BFF"></span><span style="width: 34px; height: 8px; border-radius: 4px; background: #E4E7F0"></span></div>
+<p style="margin: 24px 24px 10px; font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #4A5068">PAST DATES</p>
+<div style="margin: 0 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 16px; background: #F6F7FB; border-radius: 14px; font-weight: 700; font-size: 14px; border-left: 4px solid #FFD84D"><span>Ice cream, alone, no phone</span><span style="font-size: 11px; letter-spacing: .1em; color: #4A5068">27 JAN</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 16px; background: #F6F7FB; border-radius: 14px; font-weight: 700; font-size: 14px; border-left: 4px solid #4FD9A0"><span>Pottery class</span><span style="font-size: 11px; letter-spacing: .1em; color: #4A5068">2 FEB</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const I = [
+{ cat: 'GET OUTSIDE', color: '#7FA0FF', idea: 'Watch the sunrise somewhere you\u2019ve never been.', tip: 'Bring a flask of tea.' },
+{ cat: 'TREAT YOURSELF', color: '#FFD84D', idea: 'Order dessert first. Eat it slowly.', tip: 'No phone at the table.' },
+{ cat: 'MAKE SOMETHING', color: '#4FD9A0', idea: 'Paint the view from your window.', tip: 'It\u2019s allowed to be ugly.' },
+{ cat: 'LEARN A THING', color: '#E4E7F0', idea: 'Take a one-off class you\u2019d never pick.', tip: 'Pottery? Salsa? Baking?' }
+];
+const i = (s.i || 0) % I.length;
+return {
+shown: [I[i]],
+next: () => this.setState({ i: i + 1 })
+};
+}
+}
+</script>
+</body>
+</html>

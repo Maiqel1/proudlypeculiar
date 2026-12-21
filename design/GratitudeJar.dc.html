@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gratitude Jar flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8FA4FF}a:hover{color:#fff}
+.aura{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:au 18s ease-in-out infinite alternate}
+.chip{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.chip:hover{transform:translateY(-3px)}
+.drop{animation:drop 3.4s cubic-bezier(.45,0,.6,1) infinite}
+.jarwob{transform-origin:50% 100%;animation:wob 3.4s ease-in-out infinite}
+.glow{animation:glow 3.4s ease-in-out infinite}
+.unfold{transform-origin:50% 0;animation:unfold .8s cubic-bezier(.2,1.4,.4,1) both}
+.nudge{animation:nudge 4s ease-in-out infinite}
+@keyframes au{to{transform:translate(8%,6%) scale(1.18)}}
+@keyframes drop{0%{transform:translateY(-40px) rotate(-30deg);opacity:1}45%{transform:translateY(150px) rotate(10deg);opacity:1}55%,100%{transform:translateY(170px) rotate(0);opacity:0}}
+@keyframes wob{0%,46%,70%,100%{transform:rotate(0)}52%{transform:rotate(-2.5deg) scaleY(.97)}60%{transform:rotate(2deg)}}
+@keyframes glow{0%,46%,100%{opacity:.45}56%{opacity:.85}}
+@keyframes unfold{0%{transform:perspective(600px) rotateX(-80deg) scale(.6)}100%{transform:none}}
+@keyframes nudge{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(1.5deg)}95%{transform:rotate(-1.5deg)}}
+@media (prefers-reduced-motion: reduce){.aura,.drop,.jarwob,.glow,.unfold,.nudge{animation:none}.chip{transition:none}.drop{opacity:0}}
+</style>
+</helmet>
+<div style="width: 1840px; height: 1100px; box-sizing: border-box; position: relative; overflow: hidden; background: #0B1026; color: #fff; font-family: 'Montserrat', sans-serif; padding: 40px">
+<div class="aura" style="left: 30%; top: -300px; width: 900px; height: 520px; background: #3B5BFF; opacity: .55"></div>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .22em; color: #8FA4FF">GRATITUDE JAR</p>
+<h1 style="margin: 10px 0 0; font-weight: 900; font-size: 46px; letter-spacing: -.05em; line-height: 1">Write it. Fold it. Drop it in.</h1></div>
+<p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.55; font-weight: 500; color: rgba(255,255,255,.75)">Text-only notes. The paper colour is the category, and shaking the jar is how you look back.</p>
+</div>
+
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 26px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">1</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Write</strong><span style="font-size: 10px; font-weight: 800; letter-spacing: .14em; background: #3B5BFF; border-radius: 99px; padding: 4px 9px">TRY IT</span></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">Tap a colour and the paper changes under your words.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #fff; border-radius: 46px; overflow: hidden; background: #fff; color: #0B1026; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 0"><a href="Home.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: grid; place-items: center; color: #0B1026"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12 H5 M11 6 L5 12 L11 18"></path></svg></a><span style="font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #4A5068">NEW NOTE</span><span style="width: 44px"></span></div>
+<h2 style="margin: 10px 24px 0; font-weight: 900; font-size: 30px; letter-spacing: -.05em; line-height: 1">What are you<br>grateful for?</h2>
+<div style="margin: 22px 24px 0; position: relative; background-color: {{noteColor}}; padding: 16px 16px 10px; transform: rotate(-1.5deg); box-shadow: 0 14px 30px rgba(11,16,38,.16); transition: background-color .3s">
+<div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .12em"><span>{{catLabel}}</span><span>21 DEC</span></div>
+<label for="noteText" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your note</label>
+<textarea id="noteText" rows="5" placeholder="the bus came early..." style="margin-top: 10px; width: 100%; box-sizing: border-box; border: 0; resize: none; background: transparent; background-image: repeating-linear-gradient(transparent 0 33px, rgba(11,16,38,.14) 33px 34px); line-height: 34px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -.01em; color: #0B1026">Got the visa!! He really did it.</textarea>
+</div>
+<p style="margin: 24px 24px 10px; font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #4A5068">PICK A COLOUR</p>
+<div style="margin: 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button class="chip" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: {{c.bg}}; border: 0; border-radius: 99px; box-shadow: {{c.ring}}; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; text-align: left; cursor: pointer; color: #0B1026"><span style="flex: none; width: 18px; height: 18px; border-radius: 50%; background: {{c.color}}"></span>{{c.label}}</button></sc-for>
+</div>
+<a href="#jar" style="margin: auto 24px 24px; min-height: 56px; display: grid; place-items: center; background: #0B1026; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 99px">Fold it &amp; drop it in</a>
+</div>
+</div>
+
+<div id="jar" style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">2</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Into the jar</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">The note falls in and settles. The jar squashes to catch it, and the glow steps up.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #fff; border-radius: 46px; overflow: hidden; background: #0B1026; display: flex; flex-direction: column; position: relative">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 34px 24px 0"><h2 style="margin: 0; font-weight: 900; font-size: 28px; letter-spacing: -.05em">My jar</h2><span style="font-size: 12px; font-weight: 700; color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 6px 12px">38 notes</span></div>
+<div style="position: relative; height: 440px; margin-top: 16px; display: grid; place-items: center">
+<div class="glow" style="position: absolute; left: 50%; top: 55%; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,140,.7), rgba(59,91,255,.35) 45%, transparent 70%)"></div>
+<div class="jarwob" style="position: relative; width: 300px; height: 360px"><dc-import name="ObjJar" hint-size="300px,360px"></dc-import></div>
+<svg class="drop" viewBox="0 0 64 40" width="48" height="30" style="position: absolute; left: 50%; top: 0; margin-left: -24px" aria-hidden="true"><rect x="2" y="2" width="60" height="36" rx="3" fill="#FF7AC6" stroke="#0B1026" stroke-width="2.5"></rect><path d="M2 2 L32 24 L62 2" fill="none" stroke="#0B1026" stroke-width="2" opacity=".4"></path></svg>
+</div>
+<p style="margin: 6px 24px 0; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.75)">In it goes. Tap the jar to shake it.</p>
+<div style="margin: auto 24px 24px; display: flex; gap: 10px">
+<a href="#read" style="flex: 1; min-height: 54px; display: grid; place-items: center; background: #fff; color: #0B1026; text-decoration: none; font-weight: 800; font-size: 14px; border-radius: 99px">Shake the jar</a>
+<a href="#" style="flex: 1; min-height: 54px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 99px">Add another</a>
+</div>
+</div>
+</div>
+
+<div id="read" style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">3</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Shake &amp; read</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">Notes tumble and one floats up. Tap it and it unfolds.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #fff; border-radius: 46px; overflow: hidden; background: #0B1026; display: flex; flex-direction: column; position: relative">
+<div style="position: absolute; left: 50%; bottom: -60px; margin-left: -150px; width: 300px; height: 360px; opacity: .25; transform: rotate(-8deg)"><dc-import name="ObjJar" hint-size="300px,360px"></dc-import></div>
+<div class="unfold" style="position: relative; margin: 90px 24px 0; background: #FF7AC6; color: #0B1026; padding: 22px 20px 28px; box-shadow: 0 24px 50px rgba(0,0,0,.45); background-image: linear-gradient(170deg, transparent 49.6%, rgba(11,16,38,.1) 50%, transparent 50.6%)">
+<div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .12em"><span>ANSWERED PRAYER</span><span>14 NOV 2026</span></div>
+<p style="margin: 18px 0 0; font-weight: 800; font-size: 26px; letter-spacing: -.03em; line-height: 1.2">Got the visa!! Prayed about it since March. He really did it.</p>
+</div>
+<div style="position: relative; margin: 30px 24px 0; display: flex; gap: 10px">
+<a href="#jar" style="flex: 1; min-height: 52px; display: grid; place-items: center; background: #fff; color: #0B1026; text-decoration: none; font-weight: 800; font-size: 14px; border-radius: 99px">Fold it back</a>
+<a href="#read" style="flex: 1; min-height: 52px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.35); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 99px">Another one</a>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #0B1026; display: grid; place-items: center; font-size: 12px; font-weight: 800">4</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Look back</strong><span style="font-size: 10px; font-weight: 800; letter-spacing: .14em; background: #3B5BFF; border-radius: 99px; padding: 4px 9px">TRY IT</span></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: rgba(255,255,255,.75)">Filter by colour and the notes shuffle into place. A gentle nudge if you've been away.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #fff; border-radius: 46px; overflow: hidden; background: #fff; color: #0B1026; display: flex; flex-direction: column">
+<h2 style="margin: 34px 24px 0; font-weight: 900; font-size: 28px; letter-spacing: -.05em">Your 2026 jar</h2>
+<div class="nudge" style="flex: none; margin: 16px 24px 0; background: #F6F7FB; border-radius: 20px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.35">It's been 4 days. Anything good happen?</span>
+<a href="#" style="flex: none; min-height: 40px; padding: 0 14px; display: grid; place-items: center; background: #0B1026; color: #fff; text-decoration: none; font-weight: 800; font-size: 13px; border-radius: 99px">Add</a>
+</div>
+<div style="flex: none; margin: 16px 0 0; padding: 0 24px 4px; display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex: none; min-height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 7px; border: 1px solid #E4E7F0; border-radius: 99px; background: {{t.bg}}; color: {{t.ink}}; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{t.dot}}"></span>{{t.label}}</button></sc-for>
+</div>
+<div style="flex: none; margin: 14px 24px 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="4"><div style="display: flex; gap: 12px; align-items: center; border-radius: 16px; background: #F6F7FB; padding: 12px 14px"><span style="flex: none; width: 34px; height: 22px; background: {{n.color}}; clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)"></span><div style="min-width: 0; flex: 1"><p style="margin: 0; font-weight: 700; font-size: 14px; line-height: 1.35">{{n.text}}</p><span style="font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #4A5068">{{n.date}}</span></div></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const C = [
+{ id: 'pink', label: 'Answered prayer', color: '#FF7AC6' },
+{ id: 'yellow', label: 'God showed up', color: '#FFD84D' },
+{ id: 'blue', label: 'People showed up', color: '#7FA0FF' },
+{ id: 'green', label: 'Random joys', color: '#4FD9A0' }
+];
+const pick = s.cat || 'pink';
+const cur = C.find((c) => c.id === pick);
+const N = [
+{ cat: 'pink', text: 'Got the visa!! He really did it.', date: '14 NOV' },
+{ cat: 'blue', text: 'Tobi brought jollof when I was down.', date: '2 DEC' },
+{ cat: 'yellow', text: 'Missed the bus, got a lift from a stranger from church.', date: '9 DEC' },
+{ cat: 'green', text: 'Rain at last. The whole street smelled new.', date: '28 NOV' },
+{ cat: 'pink', text: 'Passed every exam. Every one.', date: '12 DEC' },
+{ cat: 'blue', text: 'Group chat sang happy birthday at midnight.', date: '3 NOV' }
+];
+const f = s.filter || 'all';
+const tabList = [{ id: 'all', label: 'All', color: '#0B1026' }].concat(C);
+return {
+noteColor: cur.color, catLabel: cur.label.toUpperCase(),
+cats: C.map((c) => ({ ...c, on: c.id === pick ? 'true' : 'false', bg: c.id === pick ? '#fff' : '#F6F7FB', ring: c.id === pick ? '0 0 0 2px #0B1026' : 'none', pick: () => this.setState({ cat: c.id }) })),
+tabs: tabList.map((t) => ({ label: t.label, dot: t.color, on: t.id === f ? 'true' : 'false', bg: t.id === f ? '#0B1026' : '#fff', ink: t.id === f ? '#fff' : '#0B1026', pick: () => this.setState({ filter: t.id }) })),
+notes: N.filter((n) => f === 'all' || n.cat === f).map((n) => ({ ...n, color: C.find((c) => c.id === n.cat).color }))
+};
+}
+}
+</script>
+</body>
+</html>

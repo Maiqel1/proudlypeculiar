@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gratitude Board flow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3B5BFF}a:hover{color:#0B1026}
+.aura{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:au 18s ease-in-out infinite alternate}
+.taped{animation:tapein .45s cubic-bezier(.3,1.7,.5,1)}
+.thumb{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.thumb:hover{transform:translateY(-6px) rotate(-4deg)}
+.fan{animation:fan 4s ease-in-out infinite}
+.slide{animation:slide 4s cubic-bezier(.5,0,.3,1) infinite}
+.thud{animation:thud 4s cubic-bezier(.3,1.8,.5,1) infinite}
+@keyframes au{to{transform:translate(8%,6%) scale(1.18)}}
+@keyframes tapein{0%{transform:translateY(60px) scale(.6) rotate(-12deg)}100%{transform:none}}
+@keyframes fan{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * 1.6)) translateY(-6px)}}
+@keyframes slide{0%,20%{transform:translateY(-90px) rotate(-6deg)}55%,100%{transform:translateY(0) rotate(-3deg)}}
+@keyframes thud{0%,55%{transform:scale(2.4) rotate(-30deg);opacity:0}65%{transform:scale(.9) rotate(-12deg);opacity:1}72%,100%{transform:scale(1) rotate(-12deg);opacity:1}}
+@media (prefers-reduced-motion: reduce){.aura,.taped,.fan,.slide,.thud{animation:none}.thumb{transition:none}}
+</style>
+</helmet>
+<div style="width: 1840px; height: 1100px; box-sizing: border-box; position: relative; overflow: hidden; background: #F6F7FB; color: #0B1026; font-family: 'Montserrat', sans-serif; padding: 40px 40px">
+<div class="aura" style="left: -200px; top: -220px; width: 760px; height: 480px; background: #D3DCFF; opacity: .9"></div>
+<div style="position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .22em; color: #3B5BFF">GRATITUDE BOARD</p>
+<h1 style="margin: 10px 0 0; font-weight: 900; font-size: 46px; letter-spacing: -.05em; line-height: 1">Your year, in one story-sized board.</h1></div>
+<p style="margin: 0; max-width: 420px; font-size: 14px; line-height: 1.55; font-weight: 500; color: #4A5068">Pick a layout, fill it, export it, keep it. The board is the only colourful thing on screen.</p>
+</div>
+
+<div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 26px">
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">1</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Pick a layout</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">Cards fan out like a hand of prints. Swipe to riffle; tap one and it flips flat.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #fff; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 16px 0"><a href="Home.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; display: grid; place-items: center; color: #0B1026"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12 H5 M11 6 L5 12 L11 18"></path></svg></a><span style="font-size: 11px; font-weight: 700; letter-spacing: .2em; color: #4A5068">STEP 1 OF 3</span><span style="width: 44px"></span></div>
+<h2 style="margin: 12px 24px 0; font-weight: 900; font-size: 30px; letter-spacing: -.05em; line-height: 1">Pick your<br>2026 layout</h2>
+<div style="position: relative; height: 390px; margin-top: 18px; background: #F6F7FB">
+<div class="fan" style="--r: -14deg; position: absolute; left: 36px; top: 44px; width: 156px; height: 278px; background: #fff; box-shadow: 0 10px 24px rgba(11,16,38,.14); padding: 6px; box-sizing: border-box; transform-origin: 50% 120%; transform: rotate(-14deg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px">
+<span style="background: #FF7AC6; border-radius: 50%; aspect-ratio: 1 / 1"></span><span style="background: #D3DCFF"></span><span style="background: #FFD84D; border-radius: 50%; aspect-ratio: 1 / 1"></span><span style="background: #4FD9A0"></span><span style="background: #7FA0FF; border-radius: 50%; aspect-ratio: 1 / 1"></span><span style="background: #FFE7A3"></span><span style="background: #FFB4DC; border-radius: 50%; aspect-ratio: 1 / 1"></span><span style="background: #D7F7EA"></span><span style="background: #7FA0FF; border-radius: 50%; aspect-ratio: 1 / 1"></span>
+</div>
+<div class="fan" style="--r: 12deg; position: absolute; right: 32px; top: 44px; width: 156px; height: 278px; background: #fff; box-shadow: 0 10px 24px rgba(11,16,38,.14); box-sizing: border-box; transform-origin: 50% 120%; transform: rotate(12deg)">
+<span style="position: absolute; left: 14px; top: 18px; width: 70px; height: 80px; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); transform: rotate(-8deg); background-image: linear-gradient(160deg,#7FA0FF,#D3DCFF)"></span><span style="position: absolute; right: 12px; top: 80px; width: 64px; height: 74px; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); transform: rotate(9deg); background-image: linear-gradient(160deg,#FFD84D,#FFB4DC)"></span><span style="position: absolute; left: 22px; bottom: 30px; width: 80px; height: 70px; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); transform: rotate(4deg); background-image: linear-gradient(160deg,#4FD9A0,#D7F7EA)"></span>
+</div>
+<div style="position: absolute; left: 50%; top: 22px; margin-left: -88px; width: 176px; height: 312px; background: #fff; box-shadow: 0 0 0 3px #3B5BFF, 0 18px 36px rgba(11,16,38,.2); padding: 6px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 2px">
+<span style="grid-area: 1 / 1 / 3 / 3; background: #7FA0FF"></span><span style="grid-area: 1 / 3 / 2 / 5; background: #FFD84D"></span><span style="grid-area: 2 / 3 / 4 / 5; background: #FF7AC6"></span><span style="grid-area: 3 / 1 / 5 / 2; background: #4FD9A0"></span><span style="grid-area: 3 / 2 / 5 / 3; background: #D3DCFF"></span><span style="grid-area: 4 / 3 / 6 / 4; background: #FFE7A3"></span><span style="grid-area: 4 / 4 / 6 / 5; background: #D7F7EA"></span><span style="grid-area: 5 / 1 / 7 / 3; background: #FFB4DC"></span><span style="grid-area: 6 / 3 / 8 / 5; background: #7FA0FF"></span><span style="grid-area: 7 / 1 / 8 / 2; background: #FFE7A3"></span><span style="grid-area: 7 / 2 / 8 / 3; background: #4FD9A0"></span><span style="grid-area: 8 / 1 / 9 / 3; background: #fff; font-weight: 900; font-size: 11px; letter-spacing: -.03em; display: flex; align-items: center">My 2026</span><span style="grid-area: 8 / 3 / 9 / 5; background: #D3DCFF"></span>
+<span style="position: absolute; left: 50%; top: 52%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: #0B1026; border: 3px solid #fff"></span>
+</div>
+</div>
+<div style="padding: 18px 24px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div><strong style="display: block; font-size: 17px; font-weight: 800">The Classic</strong><span style="font-size: 13px; line-height: 1.5; font-weight: 500; color: #4A5068">12 photos, a quote circle, your title. Layout by @Kemilois.</span></div>
+<span style="flex: none; font-size: 12px; font-weight: 700; color: #4A5068">1 / 3</span>
+</div>
+<a href="#editor" style="margin: auto 24px 24px; min-height: 56px; display: grid; place-items: center; background: #0B1026; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; border-radius: 99px">Use this layout</a>
+</div>
+</div>
+
+<div id="editor" style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">2</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Fill it</strong><span style="font-size: 10px; font-weight: 800; letter-spacing: .14em; color: #fff; background: #3B5BFF; border-radius: 99px; padding: 4px 9px">TRY IT</span></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">Tap a photo in the tray: it flies up and gets taped in. Drag to move, pinch to zoom.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #0B1026; position: relative; display: flex; flex-direction: column">
+<div style="position: absolute; left: 50%; top: 120px; width: 340px; height: 300px; margin-left: -170px; border-radius: 50%; background: #3B5BFF; filter: blur(70px); opacity: .45"></div>
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 0; color: #fff"><span style="width: 44px; height: 44px; display: grid; place-items: center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M19 12 H5 M11 6 L5 12 L11 18"></path></svg></span><span style="font-weight: 700; font-size: 13px; color: rgba(255,255,255,.8)">{{filledCount}} of 12 taped</span><a href="#export" style="min-height: 40px; display: grid; place-items: center; padding: 0 16px; background: #fff; color: #0B1026; text-decoration: none; font-weight: 800; font-size: 13px; border-radius: 99px">Done</a></div>
+<div style="position: relative; align-self: center; margin-top: 14px; width: 270px; height: 480px; background: #fff; padding: 5px; box-sizing: border-box; box-shadow: 0 20px 44px rgba(0,0,0,.45); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 3px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="12">
+<div style="grid-area: {{s.area}}; position: relative; overflow: hidden">
+<sc-if value="{{s.filled}}" hint-placeholder-val="{{ true }}"><div class="taped" style="position: absolute; inset: 0; background-image: {{s.bg}}"><span style="position: absolute; top: 3px; left: 50%; width: 24px; height: 8px; margin-left: -12px; background: rgba(255,255,255,.75)"></span></div></sc-if>
+<sc-if value="{{s.empty}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; border: 1.5px dashed #B9C1DB; background: #F6F7FB; display: grid; place-items: center; color: #8A91AD; font-size: 18px; font-weight: 600">+</div></sc-if>
+</div>
+</sc-for>
+<div style="grid-area: 8 / 1 / 9 / 3; background: #fff; display: flex; flex-direction: column; justify-content: center; padding-left: 4px"><span style="font-weight: 900; font-size: 20px; letter-spacing: -.05em; line-height: 1">My 2026</span><span style="font-size: 7px; font-weight: 600; color: #4A5068">layout by @Kemilois</span></div>
+<div style="position: absolute; left: 50%; top: 51%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: #0B1026; border: 4px solid #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center"><span style="font-weight: 900; font-size: 24px; letter-spacing: -.05em">Grace.</span><span style="font-size: 9px; font-weight: 700; letter-spacing: .16em; color: rgba(255,255,255,.6)">WORD OF 2026</span></div>
+</div>
+<div style="position: relative; margin-top: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 13px; font-weight: 800">Memory bank</strong><span style="font-size: 12px; font-weight: 600; color: #3B5BFF">Tap to tape in</span></div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{tray}}" as="t" hint-placeholder-count="6"><button class="thumb" onClick="{{t.add}}" aria-label="Tape in photo {{t.n}}" style="flex: 1; height: 56px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(11,16,38,.2); padding: 0; cursor: pointer; background-image: {{t.bg}}; transform: rotate({{t.rot}})"></button></sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; min-height: 44px; background: #F6F7FB; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: #0B1026; cursor: pointer">Quote</button>
+<button style="flex: 1; min-height: 44px; background: #F6F7FB; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: #0B1026; cursor: pointer">Title</button>
+<button style="flex: 1; min-height: 44px; background: #F6F7FB; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: #0B1026; cursor: pointer">Stickers</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="export" style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">3</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Export &amp; share</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">The board slides into an envelope, the stamp thuds, and the share sheet opens.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #fff; display: flex; flex-direction: column">
+<h2 style="margin: 34px 24px 0; font-weight: 900; font-size: 30px; letter-spacing: -.05em; line-height: 1">It's beautiful.</h2>
+<div style="position: relative; height: 380px; margin-top: 18px; background: #F6F7FB; overflow: hidden">
+<div class="slide" style="position: absolute; left: 50%; top: 24px; margin-left: -88px; width: 176px; height: 312px; background: #fff; box-shadow: 0 10px 24px rgba(11,16,38,.16); padding: 4px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 2px; transform: rotate(-3deg)">
+<sc-for list="{{allSlots}}" as="s" hint-placeholder-count="12"><span style="grid-area: {{s.area}}; background-image: {{s.bg}}"></span></sc-for>
+<span style="grid-area: 8 / 1 / 9 / 3; font-weight: 900; font-size: 11px; letter-spacing: -.03em; display: flex; align-items: center">My 2026</span>
+<span style="position: absolute; left: 50%; top: 51%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #0B1026; border: 3px solid #fff"></span>
+</div>
+<div style="position: absolute; left: 28px; right: 28px; bottom: 0; height: 170px; background: #0B1026; clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%)"></div>
+<div class="thud" style="position: absolute; right: 44px; bottom: 50px; width: 112px; height: 112px; border-radius: 50%; border: 2px solid #fff; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg)"><span style="font-weight: 800; font-size: 10px; letter-spacing: .2em">SAVED</span><span style="font-weight: 900; font-size: 26px; letter-spacing: -.05em; line-height: 1.1">2026</span><span style="font-size: 8px; font-weight: 700; letter-spacing: .16em">TO YOUR ARCHIVE</span></div>
+</div>
+<div style="padding: 22px 24px 0; display: flex; flex-direction: column; gap: 10px">
+<button style="min-height: 54px; background: #0B1026; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer">Save image · story size</button>
+<button style="min-height: 54px; background: #3B5BFF; color: #fff; border: 0; border-radius: 99px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px; cursor: pointer">Share to Instagram Story</button>
+<button style="min-height: 48px; background: transparent; color: #0B1026; border: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; text-decoration: underline; cursor: pointer">Send this layout to a friend</button>
+</div>
+<p style="margin: auto 24px 22px; font-size: 12px; font-weight: 500; color: #4A5068; text-align: center">Each export carries a small stamp: proudlypeculiar.org</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="min-height: 58px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #0B1026; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800">4</span><strong style="font-size: 18px; font-weight: 800; letter-spacing: -.02em">Archive &amp; memory bank</strong></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; font-weight: 500; color: #4A5068">One board per year, leaning on a shelf. Drag sideways to flip through the years.</p></div>
+<div style="width: 390px; height: 780px; border: 8px solid #0B1026; border-radius: 46px; overflow: hidden; background: #fff; display: flex; flex-direction: column">
+<h2 style="margin: 34px 24px 0; font-weight: 900; font-size: 30px; letter-spacing: -.05em; line-height: 1">Your boards</h2>
+<div style="position: relative; height: 250px; margin: 20px 0 0; background: #F6F7FB">
+<div style="position: absolute; left: 24px; bottom: 22px; width: 108px; height: 192px; background: #fff; box-shadow: 0 8px 18px rgba(11,16,38,.16); transform: rotate(-4deg); padding: 3px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px"><span style="background: #7FA0FF"></span><span style="background: #FFD84D"></span><span style="background: #FF7AC6"></span><span style="background: #4FD9A0"></span><span style="background: #0B1026; border-radius: 50%"></span><span style="background: #D3DCFF"></span><span style="background: #FFB4DC"></span><span style="background: #FFE7A3"></span><span style="background: #7FA0FF"></span></div>
+<span style="position: absolute; left: 98px; top: 18px; background: #3B5BFF; color: #fff; font-weight: 800; font-size: 11px; letter-spacing: .1em; padding: 4px 9px; border-radius: 99px">NEW</span>
+<div style="position: absolute; left: 146px; bottom: 22px; width: 100px; height: 178px; background: #fff; box-shadow: 0 8px 18px rgba(11,16,38,.16); transform: rotate(3deg); padding: 3px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px"><span style="background: #D3DCFF"></span><span style="background: #4FD9A0"></span><span style="background: #FFD84D"></span><span style="background: #FFB4DC"></span><span style="background: #0B1026; border-radius: 50%"></span><span style="background: #FF7AC6"></span><span style="background: #7FA0FF"></span><span style="background: #D7F7EA"></span><span style="background: #FFE7A3"></span></div>
+<div style="position: absolute; left: 262px; bottom: 22px; width: 92px; height: 164px; border: 1.5px dashed #8A91AD; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 12px; line-height: 1.3; color: #4A5068; transform: rotate(-2deg)">2024?<br>Make one</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 10px; height: 12px; background: #0B1026"></div>
+</div>
+<div style="display: flex; justify-content: space-around; padding: 10px 24px 0; font-weight: 700; font-size: 13px; color: #4A5068"><span>2026</span><span>2025</span><span>2024</span></div>
+<div style="margin: 26px 24px 0; display: flex; justify-content: space-between; align-items: baseline"><h3 style="margin: 0; font-size: 17px; font-weight: 800">Memory bank</h3><span style="font-size: 13px; font-weight: 600; color: #4A5068">48 photos</span></div>
+<div style="margin: 12px 24px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#7FA0FF,#D3DCFF)"></span><span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#FFD84D,#FFB4DC)"></span><span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#4FD9A0,#D7F7EA)"></span><span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#FF7AC6,#FFE3F2)"></span><span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#0B1026,#3B5BFF)"></span><span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#9FD3FF,#F6F7FB)"></span><span style="aspect-ratio: 1 / 1; border-radius: 10px; background-image: linear-gradient(160deg,#FFB4DC,#FFE7A3)"></span><button aria-label="Add photos to memory bank" style="aspect-ratio: 1 / 1; border: 1.5px dashed #8A91AD; border-radius: 10px; background: #fff; font-size: 22px; font-weight: 600; color: #4A5068; cursor: pointer">+</button>
+</div>
+<p style="margin: 14px 24px 0; font-size: 13px; line-height: 1.55; font-weight: 500; color: #4A5068">Save photos as the year happens. They wait here for next December's board.</p>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const g = ['linear-gradient(160deg,#7FA0FF,#D3DCFF)','linear-gradient(160deg,#FFD84D,#FFB4DC)','linear-gradient(160deg,#4FD9A0,#D7F7EA)','linear-gradient(160deg,#FF7AC6,#FFE3F2)','linear-gradient(160deg,#0B1026,#3B5BFF)','linear-gradient(160deg,#9FD3FF,#F6F7FB)'];
+const areas = ['1 / 1 / 3 / 3','1 / 3 / 2 / 5','2 / 3 / 4 / 5','3 / 1 / 5 / 2','3 / 2 / 5 / 3','4 / 3 / 6 / 4','4 / 4 / 6 / 5','5 / 1 / 7 / 3','6 / 3 / 8 / 5','7 / 1 / 8 / 2','7 / 2 / 8 / 3','8 / 3 / 9 / 5'];
+const start = [0, 2, 6, 7, 11];
+const filled = s.filled || start.map((i) => [i, i % 6]);
+const map = {};
+filled.forEach(([i, c]) => { map[i] = c; });
+const slots = areas.map((area, i) => ({ area, filled: map[i] !== undefined, empty: map[i] === undefined, bg: g[map[i] !== undefined ? map[i] : 0] }));
+const add = (c) => () => {
+const cur = this.state && this.state.filled ? this.state.filled : start.map((i) => [i, i % 6]);
+const used = cur.map((p) => p[0]);
+const next = areas.findIndex((_, i) => used.indexOf(i) < 0);
+if (next < 0) { this.setState({ filled: start.map((i) => [i, i % 6]) }); return; }
+this.setState({ filled: cur.concat([[next, c]]) });
+};
+const rots = ['-4deg','3deg','-2deg','5deg','-3deg','2deg'];
+return {
+slots,
+allSlots: areas.map((area, i) => ({ area, bg: g[i % 6] })),
+filledCount: filled.length,
+tray: g.map((bg, c) => ({ bg, n: c + 1, rot: rots[c], add: add(c) }))
+};
+}
+}
+</script>
+</body>
+</html>
