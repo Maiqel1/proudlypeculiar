@@ -29,30 +29,54 @@ const PADDING: Record<ButtonSize, string> = {
   lg: "px-6",
 };
 
+export type ButtonBlock = boolean | "sm" | "lg";
+
 type StyleProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  block?: boolean;
+  block?: ButtonBlock;
   arrow?: boolean;
   className?: string;
 };
+
+const WIDTH = { sm: "w-full sm:w-auto", lg: "w-full lg:w-auto" };
+
+const ARROW_LAYOUT = {
+  tight: "justify-between gap-3.5 pl-6 pr-2",
+  full: "relative justify-center px-[62px]",
+  sm: "relative justify-center px-[62px] sm:justify-between sm:gap-3.5 sm:pl-6 sm:pr-2",
+  lg: "relative justify-center px-[62px] lg:justify-between lg:gap-3.5 lg:pl-6 lg:pr-2",
+};
+
+const BADGE_PLACE = {
+  tight: "",
+  full: "absolute top-1/2 right-2 -translate-y-1/2",
+  sm: "absolute top-1/2 right-2 -translate-y-1/2 sm:static sm:translate-y-0",
+  lg: "absolute top-1/2 right-2 -translate-y-1/2 lg:static lg:translate-y-0",
+};
+
+function arrowMode(block: ButtonBlock | undefined) {
+  if (block === "sm" || block === "lg") return block;
+  return block ? "full" : "tight";
+}
 
 export function buttonClass({ variant = "ink", size = "lg", block, arrow, className }: StyleProps) {
   return cn(
     "inline-flex shrink-0 items-center rounded-full font-extrabold whitespace-nowrap select-none",
     "transition-transform duration-200 ease-spring hover:-translate-y-0.5 active:scale-[0.97] active:translate-y-0",
     "disabled:pointer-events-none disabled:opacity-50",
-    arrow ? "justify-between gap-3.5 pl-6 pr-2" : cn("justify-center gap-2", PADDING[size]),
+    arrow ? ARROW_LAYOUT[arrowMode(block)] : cn("justify-center gap-2", PADDING[size]),
     VARIANTS[variant],
     HEIGHTS[size],
-    block && "w-full",
+    block === true && "w-full",
+    (block === "sm" || block === "lg") && WIDTH[block],
     className,
   );
 }
 
-function ArrowBadge() {
+function ArrowBadge({ block }: { block?: ButtonBlock }) {
   return (
-    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white">
+    <span className={cn("grid size-10 shrink-0 place-items-center rounded-full bg-accent text-white", BADGE_PLACE[arrowMode(block)])}>
       <ArrowRight size={18} />
     </span>
   );
@@ -64,7 +88,7 @@ export function Button({ variant, size, block, arrow, className, children, type 
   return (
     <button type={type} className={buttonClass({ variant, size, block, arrow, className })} {...rest}>
       {children}
-      {arrow && <ArrowBadge />}
+      {arrow && <ArrowBadge block={block} />}
     </button>
   );
 }
@@ -75,7 +99,7 @@ export function ButtonLink({ variant, size, block, arrow, className, children, .
   return (
     <Link className={buttonClass({ variant, size, block, arrow, className })} {...rest}>
       {children}
-      {arrow && <ArrowBadge />}
+      {arrow && <ArrowBadge block={block} />}
     </Link>
   );
 }

@@ -12,7 +12,7 @@ export default function TermsPage() {
     <LegalPage title="Terms" intro="The deal for using Proudly Peculiar Place, kept short." updated="Last updated 22 December 2026">
       <Section title="Using the site">
         <p>
-          The tools are free to use. You need an account to save your work. Keep your sign-in to yourself, because you&apos;re responsible
+          You need an account to save your work. Keep your sign-in to yourself, because you&apos;re responsible
           for what&apos;s posted from your account.
         </p>
       </Section>
@@ -38,7 +38,7 @@ export default function TermsPage() {
       <Section title="Cover Story">
         <p>
           Organisers are responsible for who they invite and what they publish. When you send a letter, you let the organiser put it and
-          your photos in their issue. Some Cover Story features will cost money, and we&apos;ll always show the price before you pay.
+          your photos in their issue. Cover Story is a paid product. You order and pay for it with us on WhatsApp, and we agree the price before you pay.
         </p>
       </Section>
 

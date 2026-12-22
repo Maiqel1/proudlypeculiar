@@ -3,7 +3,8 @@
 import { motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
+import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import { useGate } from "@/features/auth/Gate";
 import { syncDrafts } from "@/features/auth/sync";
 import { settle } from "@/lib/motion";
@@ -154,9 +155,14 @@ export function Picker({ currentYear }: { currentYear: number }) {
             {t.credit ? ` ${t.credit.charAt(0).toUpperCase()}${t.credit.slice(1)}.` : ""}
           </span>
         </div>
-        <span className="flex-none text-[12px] font-bold text-muted">
-          {active + 1} / {n}
-        </span>
+        <div className="flex flex-none gap-1">
+          <IconButton label="Previous layout" onClick={() => go(-1)} className="border border-line bg-card">
+            <ArrowLeft size={18} strokeWidth={2.5} />
+          </IconButton>
+          <IconButton label="Next layout" onClick={() => go(1)} className="border border-line bg-card">
+            <ArrowRight size={18} />
+          </IconButton>
+        </div>
       </div>
 
       <div className="mt-auto flex flex-col gap-2 pt-6 pb-[max(24px,env(safe-area-inset-bottom))] lg:col-start-1 lg:row-start-3 lg:mt-0 lg:max-w-[460px] lg:self-start lg:pt-8 lg:pb-0">

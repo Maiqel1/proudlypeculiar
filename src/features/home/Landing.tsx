@@ -104,7 +104,7 @@ function FeatureRow({ row, state, flip }: { row: Row; state: LaunchState; flip: 
         {row.extra}
         <div className="mt-3">
           {state.open ? (
-            <ButtonLink href={row.cta.href} variant={dark ? "white" : "ink"} arrow className="w-full sm:w-auto">
+            <ButtonLink href={row.cta.href} variant={dark ? "white" : "ink"} arrow block="sm">
               {row.cta.label}
             </ButtonLink>
           ) : (
@@ -132,21 +132,21 @@ export function Landing({ boardYear, jarYear, launch }: LandingProps) {
           <Hero
             actions={
               <>
-                <SignInButton variant="white" arrow className="w-full lg:w-auto">
+                <SignInButton variant="white" arrow block="lg">
                   Get started
                 </SignInButton>
-                <ButtonLink href="#inside" variant="outline-dark" className="w-full lg:w-auto">
+                <ButtonLink href="#inside" variant="outline-dark" block="lg">
                   See what&apos;s inside
                 </ButtonLink>
               </>
             }
           />
 
-          <section id="inside" aria-labelledby="inside-heading" className="scroll-mt-6 pt-12 lg:pt-[96px]">
-            <h2 id="inside-heading" className="display text-[44px] sm:text-[60px] lg:text-[clamp(64px,6.4vw,112px)]">
-              Four ways in.
+          <section id="inside" aria-labelledby="inside-heading" className="scroll-mt-6 pt-4 lg:pt-6">
+            <h2 id="inside-heading" className="sr-only">
+              What&apos;s inside
             </h2>
-            <div className="mt-8 flex flex-col gap-4 lg:mt-14 lg:gap-6">
+            <div className="flex flex-col gap-4 lg:gap-6">
               {rows(boardYear, jarYear).map((row, i) => (
                 <FeatureRow key={row.id} row={row} state={launch[row.id]} flip={i % 2 === 1} />
               ))}
@@ -162,10 +162,10 @@ export function Landing({ boardYear, jarYear, launch }: LandingProps) {
               is waiting.
             </h2>
             <p className="mx-auto mt-5 max-w-[44ch] text-[16px] leading-[1.55] font-medium text-white/75 lg:text-[19px]">
-              It&apos;s free. Sign in with Google or your email, and everything you make stays in your account.
+              Sign in with Google or your email, and everything you make stays in your account.
             </p>
             <div className="mt-8 flex justify-center">
-              <SignInButton variant="white" arrow className="w-full sm:w-auto">
+              <SignInButton variant="white" arrow block="sm">
                 Sign in
               </SignInButton>
             </div>

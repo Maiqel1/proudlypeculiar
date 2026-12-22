@@ -100,11 +100,11 @@ function JarCard({ year }: { year: number }) {
         </div>
       </div>
       <div className="flex flex-col gap-2.5 sm:flex-row">
-        <ButtonLink href="/jar?write=1" variant="white" arrow className="sm:flex-1 lg:flex-none">
+        <ButtonLink href="/jar?write=1" variant="white" arrow block="sm" className="sm:flex-1 lg:flex-none">
           {empty ? "Write your first note" : "Write a note"}
         </ButtonLink>
         {!empty && (
-          <ButtonLink href="/jar/archive" variant="outline-dark" className="sm:flex-1 lg:flex-none">
+          <ButtonLink href="/jar/archive" variant="outline-dark" block="sm" className="sm:flex-1 lg:flex-none">
             Look back
           </ButtonLink>
         )}

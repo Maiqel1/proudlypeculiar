@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { Stamp } from "@/components/ui/Stamp";
-import { COVER_STORY_PRICE, publishLine } from "@/lib/payments";
+import { publishLine, unlockLink } from "@/lib/payments";
 import { Ticket, useOrigin } from "./InviteTicket";
 import { readPath, type Issue } from "./model";
 import { updateIssue } from "./store";
@@ -61,25 +61,18 @@ export function PublishBar({ issue, onChange, preview }: PublishBarProps) {
 
   return (
     <div className="flex flex-col gap-3 rounded-[28px] bg-white p-5 text-ink sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:rounded-full sm:py-3 sm:pr-3 sm:pl-6">
-      <p className="text-[15px] font-bold">
-        {COVER_STORY_PRICE && !issue.unlocked ? (
-          <>
-            Free to make. Publish the flipbook + PDF for <span className="text-accent">{COVER_STORY_PRICE}</span>.
-          </>
-        ) : (
-          line
-        )}
-      </p>
+      <p className="text-[15px] font-bold">{line}</p>
       <div className="flex flex-wrap gap-2">
         {preview}
-        <Button
-          variant="ink"
-          size="md"
-          disabled={!issue.unlocked || busy}
-          onClick={() => (confirming ? setPublished(true) : setConfirming(true))}
-        >
-          {confirming ? "Tap again to publish" : "Publish this issue"}
-        </Button>
+        {issue.unlocked ? (
+          <Button variant="ink" size="md" disabled={busy} onClick={() => (confirming ? setPublished(true) : setConfirming(true))}>
+            {confirming ? "Tap again to publish" : "Publish this issue"}
+          </Button>
+        ) : (
+          <a href={unlockLink(issue)} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "blue", size: "md" })}>
+            Unlock on WhatsApp
+          </a>
+        )}
       </div>
       {confirming && <p className="w-full text-[13px] font-semibold text-muted">Once it&apos;s out, new letters stop coming in.</p>}
       {error && (

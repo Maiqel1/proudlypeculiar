@@ -27,6 +27,16 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { id: "00000000-0000-4000-8000-000000000003", label: "My own plans coming through", color: "yellow", custom: false, hidden: false, sort: 3 },
 ];
 
+const PLACEHOLDERS: Record<string, string> = {
+  "00000000-0000-4000-8000-000000000001": "Got prophetic confirmation to establish my community",
+  "00000000-0000-4000-8000-000000000002": "My friend helped me build my website",
+  "00000000-0000-4000-8000-000000000003": "Finally marked my passport fully sponsored!",
+};
+
+export function notePlaceholder(categoryId: string | undefined) {
+  return (categoryId && PLACEHOLDERS[categoryId]) || "the bus came early...";
+}
+
 export const COLOR_NAMES: Record<PaperColor, string> = {
   pink: "Pink",
   yellow: "Yellow",

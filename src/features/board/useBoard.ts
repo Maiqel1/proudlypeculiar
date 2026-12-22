@@ -6,6 +6,7 @@ import { syncDrafts } from "@/features/auth/sync";
 import type { PhotoRef } from "@/features/photos/store";
 import { emptyBoard, type BoardData } from "./model";
 import { loadBoard, saveLocalBoard, saveRemoteBoard } from "./store";
+import { TEMPLATES } from "./templates";
 
 function adoptRefs(current: BoardData, sent: BoardData, saved: BoardData): BoardData {
   const moved = new Map<string, PhotoRef>();
@@ -22,7 +23,7 @@ function adoptRefs(current: BoardData, sent: BoardData, saved: BoardData): Board
   return { ...current, fills };
 }
 
-export function useBoard(year: number, fallbackTemplate = "classic") {
+export function useBoard(year: number, fallbackTemplate = TEMPLATES[0].id) {
   const session = useSession();
   const ready = session.status !== "loading";
   const userId = session.status === "in" ? session.user.id : null;

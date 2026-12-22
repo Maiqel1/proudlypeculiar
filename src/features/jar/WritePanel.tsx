@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { PAPER, type PaperColor } from "@/lib/palette";
 import { useCalmMotion } from "@/lib/useCalmMotion";
 import { ManageCategoriesSheet, NewCategorySheet } from "./CategorySheets";
-import { CUSTOM_CAP, NOTE_MAX, noteDate, type Category, type JarNote } from "./model";
+import { CUSTOM_CAP, NOTE_MAX, noteDate, notePlaceholder, type Category, type JarNote } from "./model";
 
 export type Draft = { body: string; categoryId: string | null };
 
@@ -109,7 +109,7 @@ export function WritePanel({
           maxLength={NOTE_MAX}
           value={draft.body}
           onChange={(e) => onDraft({ ...draft, body: e.target.value })}
-          placeholder="the bus came early..."
+          placeholder={notePlaceholder(current?.id)}
           className="mt-2.5 w-full resize-none border-0 bg-transparent text-[18px] leading-[34px] font-bold tracking-[-0.01em] text-ink placeholder:text-ink/45 focus:outline-none lg:text-[21px] lg:leading-[40px]"
           style={{ backgroundImage: "repeating-linear-gradient(transparent 0 calc(1lh - 1px), rgba(11,16,38,.14) calc(1lh - 1px) 1lh)" }}
         />

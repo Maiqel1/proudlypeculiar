@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Button, type ButtonVariant } from "@/components/ui/Button";
+import { Button, type ButtonBlock, type ButtonVariant } from "@/components/ui/Button";
 import { SignInSheet } from "./SignInSheet";
 
 type SignInButtonProps = {
   variant?: ButtonVariant;
   size?: "sm" | "md" | "lg";
   arrow?: boolean;
-  block?: boolean;
+  block?: ButtonBlock;
   className?: string;
   children: ReactNode;
 };

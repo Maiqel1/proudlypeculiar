@@ -8,7 +8,7 @@ export const SAMPLE: BookInput = {
     occasion: "farewell",
     createdAt: at,
     coverLines: "The girl who made Lagos feel like home.",
-    coverPhotoPath: null,
+    coverPhotoPath: "sample:cover",
     introLetter:
       'Ada,\n\nWhen we heard you were moving to Canada, the group chat went quiet for a full hour. That has never happened.\n\nSo we did the only thing we could think of. We wrote it all down. The Fridays, the jollof, the voice notes you swear were "quick". Every page after this one is from someone who loves you.\n\nTake us with you.',
   },
@@ -73,3 +73,7 @@ export const SAMPLE: BookInput = {
     },
   ],
 };
+
+const SAMPLE_PHOTOS = ["cover", "tobi-1", "tobi-2", "bisi-1", "ife-1", "ife-2", "ife-3", "dayo-1"];
+
+export const SAMPLE_URLS: Record<string, string> = Object.fromEntries(SAMPLE_PHOTOS.map((n) => [`sample:${n}`, `/cover-story/sample/${n}.jpg`]));

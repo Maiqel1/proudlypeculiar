@@ -50,13 +50,54 @@ const CLASSIC_AREAS = [
 
 const classic: Template = {
   id: "classic",
-  name: "The Classic",
-  blurb: "12 photos, a quote circle, your title.",
+  name: "The Classic Mini",
+  blurb: "12 bigger photos, a quote circle, your title.",
   credit: "layout by @Kemilois",
   background: "#FFFFFF",
   slots: CLASSIC_AREAS.map((a, i) => ({ id: `s${i + 1}`, shape: "rect" as const, ...gridRect(a, 4, 8, 20, 12) })),
   title: { ...gridRect("8 / 1 / 9 / 3", 4, 8, 20, 12), size: 80, align: "left" },
   quote: { cx: 540, cy: 979, r: 240 },
+};
+
+const CLASSIC_21_AREAS = [
+  "1 / 1 / 2 / 3",
+  "1 / 3 / 2 / 4",
+  "1 / 4 / 3 / 5",
+  "2 / 1 / 3 / 2",
+  "2 / 2 / 3 / 3",
+  "2 / 3 / 3 / 4",
+  "3 / 1 / 5 / 2",
+  "3 / 2 / 4 / 3",
+  "3 / 3 / 4 / 4",
+  "3 / 4 / 4 / 5",
+  "4 / 4 / 5 / 5",
+  "5 / 1 / 6 / 2",
+  "5 / 4 / 6 / 5",
+  "6 / 1 / 7 / 2",
+  "6 / 2 / 7 / 3",
+  "6 / 3 / 7 / 4",
+  "6 / 4 / 8 / 5",
+  "7 / 1 / 8 / 2",
+  "7 / 2 / 8 / 4",
+  "8 / 3 / 9 / 4",
+  "8 / 4 / 9 / 5",
+];
+
+const CLASSIC_21_HOLE = gridRect("4 / 2 / 6 / 4", 4, 8, 20, 12);
+
+const classic21: Template = {
+  id: "classic-21",
+  name: "The Classic",
+  blurb: "21 photos, a quote circle, your title.",
+  credit: "layout by @Kemilois",
+  background: "#FFFFFF",
+  slots: CLASSIC_21_AREAS.map((a, i) => ({ id: `s${i + 1}`, shape: "rect" as const, ...gridRect(a, 4, 8, 20, 12) })),
+  title: { ...gridRect("8 / 1 / 9 / 3", 4, 8, 20, 12), size: 80, align: "left" },
+  quote: {
+    cx: CLASSIC_21_HOLE.x + CLASSIC_21_HOLE.w / 2,
+    cy: CLASSIC_21_HOLE.y + CLASSIC_21_HOLE.h / 2,
+    r: Math.min(CLASSIC_21_HOLE.w, CLASSIC_21_HOLE.h) / 2 - 4,
+  },
 };
 
 const DOTS_PAD = 36;
@@ -115,8 +156,8 @@ const scatter: Template = {
   quote: { cx: 660, cy: 1730, r: 150 },
 };
 
-export const TEMPLATES: Template[] = [classic, circles, scatter];
+export const TEMPLATES: Template[] = [classic21, classic, circles, scatter];
 
 export function templateById(id: string | null | undefined): Template {
-  return TEMPLATES.find((t) => t.id === id) ?? classic;
+  return TEMPLATES.find((t) => t.id === id) ?? TEMPLATES[0];
 }

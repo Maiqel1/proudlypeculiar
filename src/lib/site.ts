@@ -7,7 +7,12 @@ export const SITE = {
   about:
     "We're a community of people learning to be grateful out loud — to notice the small mercies, celebrate each other, and be unapologetically ourselves.",
   instagramHandle: null as string | null,
+  whatsapp: "2347065049084",
 };
+
+export function whatsappLink(text: string) {
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+}
 
 export function instagramUrl() {
   return SITE.instagramHandle ? `https://instagram.com/${SITE.instagramHandle}` : "https://instagram.com/";
