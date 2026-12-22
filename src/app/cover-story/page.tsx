@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { MagazineObj } from "@/components/objects/MagazineObj";
 import { ButtonLink } from "@/components/ui/Button";
+import { ArrowRight } from "@/components/ui/icons";
 import { CoverStoryGate } from "@/features/cover-story/Gate";
 import { MyIssues } from "@/features/cover-story/MyIssues";
 import { ToolShell } from "@/features/home/ToolShell";
@@ -17,7 +19,20 @@ function OptionCard({ option }: { option: OrderOption }) {
       <h3 className="text-[24px] leading-[1.05] font-black tracking-[-0.04em] lg:text-[30px]">{option.name}</h3>
       <p className="text-[16px] font-extrabold tracking-[-0.01em] text-white lg:text-[18px]">{option.line}</p>
       <p className="text-[14px] leading-[1.55] font-medium text-white/75 lg:text-[16px]">{option.body}</p>
-      {option.price && <p className="mt-auto pt-2 text-[20px] font-black tracking-[-0.03em] text-[#8FA4FF]">{option.price}</p>}
+      {(option.price || option.id === "diy") && (
+        <div className="mt-auto flex flex-col items-start gap-1 pt-2">
+          {option.price && <p className="text-[20px] font-black tracking-[-0.03em] text-[#8FA4FF]">{option.price}</p>}
+          {option.id === "diy" && (
+            <Link
+              href="/cover-story/new"
+              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-extrabold text-[#8FA4FF] underline-offset-4 hover:underline lg:text-[16px]"
+            >
+              Start your DIY issue
+              <ArrowRight size={16} />
+            </Link>
+          )}
+        </div>
+      )}
     </li>
   );
 }

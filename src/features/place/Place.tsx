@@ -211,8 +211,8 @@ function CoverStoryCard({ state, uid }: { state: LaunchState; uid: string | null
           ) : (
             <p>Make a magazine about someone you love.</p>
           )}
-          <ButtonLink href="/cover-story/new" variant="ink" size="md" arrow className="mt-auto">
-            Start an issue
+          <ButtonLink href="/cover-story" variant="ink" size="md" arrow className="mt-auto">
+            Get your Cover Story
           </ButtonLink>
         </>
       )}
