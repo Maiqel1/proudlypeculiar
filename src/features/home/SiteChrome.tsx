@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { SITE } from "@/lib/site";
 import { SiteBar } from "./SiteBar";
@@ -13,9 +14,15 @@ export function SiteFooter() {
         <Wordmark className="lg:hidden" />
         <Wordmark withPlace className="hidden lg:inline" />
       </span>
-      <span className="text-[12px] font-semibold text-muted lg:text-[13px]">
-        {SITE.domain}
-      </span>
+      <nav aria-label="About this site" className="-my-3 flex flex-wrap items-center gap-x-6 text-[12px] font-semibold text-muted lg:text-[13px]">
+        <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-ink">
+          Privacy
+        </Link>
+        <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-ink">
+          Terms
+        </Link>
+        <span>{SITE.domain}</span>
+      </nav>
     </footer>
   );
 }
