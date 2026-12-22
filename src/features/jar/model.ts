@@ -27,14 +27,39 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { id: "00000000-0000-4000-8000-000000000003", label: "My own plans coming through", color: "yellow", custom: false, hidden: false, sort: 3 },
 ];
 
-const PLACEHOLDERS: Record<string, string> = {
-  "00000000-0000-4000-8000-000000000001": "Got prophetic confirmation to establish my community",
-  "00000000-0000-4000-8000-000000000002": "My friend helped me build my website",
-  "00000000-0000-4000-8000-000000000003": "Finally marked my passport fully sponsored!",
+const PLACEHOLDERS: Record<string, string[]> = {
+  "00000000-0000-4000-8000-000000000001": [
+    "Got prophetic confirmation to establish my community",
+    "The visa came through on the third try",
+    "Got the job after the interview I thought I failed",
+    "Peace in the middle of a hard week",
+    "A door opened that I didn't even knock on",
+  ],
+  "00000000-0000-4000-8000-000000000002": [
+    "My friend helped me build my website",
+    "My sister covered my rent when I was short",
+    "A stranger at church prayed with me",
+    "Mum sent food without me asking",
+    "My boss stood up for me in a meeting",
+  ],
+  "00000000-0000-4000-8000-000000000003": [
+    "Finally marked my passport fully sponsored!",
+    "Finished my first 10K",
+    "Paid off my laptop, one month early",
+    "Launched the business I kept talking about",
+    "Read 12 books this year, like I said I would",
+  ],
 };
 
-export function notePlaceholder(categoryId: string | undefined) {
-  return (categoryId && PLACEHOLDERS[categoryId]) || "the bus came early...";
+const ANY_PLACEHOLDERS = [
+  "The bus came early",
+  "A long call with an old friend",
+  "Slept a full eight hours",
+  "Someone remembered my birthday",
+];
+
+export function notePlaceholders(categoryId: string | undefined) {
+  return (categoryId && PLACEHOLDERS[categoryId]) || ANY_PLACEHOLDERS;
 }
 
 export const COLOR_NAMES: Record<PaperColor, string> = {
