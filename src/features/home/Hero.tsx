@@ -1,9 +1,9 @@
-import { ButtonLink } from "@/components/ui/Button";
+import type { ReactNode } from "react";
 import { NightPanel } from "@/components/ui/Surfaces";
 import { HopC } from "@/components/ui/Wordmark";
 import { SITE } from "@/lib/site";
 
-export function Hero({ boardYear }: { boardYear: number }) {
+export function Hero({ actions }: { actions: ReactNode }) {
   return (
     <NightPanel className="-mx-2 mt-1 rounded-card px-[22px] pt-[46px] pb-[30px] lg:mx-0 lg:mt-0 lg:rounded-panel lg:px-[clamp(24px,5vw,72px)] lg:pt-[clamp(48px,7vw,96px)] lg:pb-[clamp(40px,5vw,64px)]">
       <div className="flex flex-wrap items-end justify-between gap-10">
@@ -26,16 +26,7 @@ export function Hero({ boardYear }: { boardYear: number }) {
               For the peculiar people, {SITE.verse}.
             </span>
           </p>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/board" variant="white" arrow className="w-full lg:w-auto">
-              Make your {boardYear} board
-            </ButtonLink>
-            <div className="hidden lg:block">
-              <ButtonLink href="/jar" variant="outline-dark">
-                Open the jar
-              </ButtonLink>
-            </div>
-          </div>
+          <div className="flex flex-wrap gap-3">{actions}</div>
         </div>
       </div>
     </NightPanel>

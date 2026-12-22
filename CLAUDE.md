@@ -24,8 +24,11 @@ Cover Story pages are data (`src/features/cover-story/pages.ts`): the flipbook a
 With Cache Components, any server read of cookies/headers or the current time must sit behind `<Suspense>` or `use cache`.
 
 ## Accounts
-Try first, sign in to save. Anyone can fill a board or write a note. Saving a note or exporting a board asks for
-Google or a 6-digit email code (not a magic link). Unsaved work waits in IndexedDB and uploads right after sign-in.
+First step free, then sign in. Signed-out visitors get the landing page at `/`; signed-in people get their own place there.
+In each tool a visitor can take the first step (pick a board layout, write a note, look at the date jar, read about
+Cover Story), then signs in to go further: fill the board, drop the note in, pull a date, create an issue. Archives are
+sign-in only. Sign-in is Google or a 6-digit email code (not a magic link). What they started waits in IndexedDB and
+carries on right after sign-in. Cover Story contributors still need no account.
 
 ## Design source
 `design/` holds the approved mockups as `.dc.html` files. Read them for layout, copy, spacing and motion.

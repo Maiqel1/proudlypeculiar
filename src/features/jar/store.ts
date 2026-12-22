@@ -1,6 +1,6 @@
 "use client";
 
-import { get, set, update } from "idb-keyval";
+import { del, get, set, update } from "idb-keyval";
 import { onSignInSync } from "@/features/auth/sync";
 import { uid } from "@/lib/id";
 import { isPaperColor, type PaperColor } from "@/lib/palette";
@@ -9,6 +9,19 @@ import { DEFAULT_CATEGORIES, type Category, type JarNote } from "./model";
 
 const LOCAL_NOTES = "jar:notes";
 const LOCAL_CATS = "jar:categories";
+const PENDING = "jar:pending";
+
+export type PendingNote = { body: string; categoryId: string | null };
+
+export async function stashPendingNote(note: PendingNote) {
+  await set(PENDING, note);
+}
+
+export async function takePendingNote(): Promise<PendingNote | null> {
+  const note = (await get<PendingNote>(PENDING)) ?? null;
+  if (note) await del(PENDING);
+  return note;
+}
 
 type LocalNote = Omit<JarNote, "local">;
 

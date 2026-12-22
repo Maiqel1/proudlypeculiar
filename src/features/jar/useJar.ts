@@ -13,6 +13,7 @@ export function useJar() {
   const userId = session.status === "in" ? session.user.id : null;
   const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES);
   const [notes, setNotes] = useState<JarNote[] | null>(null);
+  const [loadedFor, setLoadedFor] = useState<string | null | undefined>(undefined);
 
   useEffect(() => {
     if (!ready) return;
@@ -26,6 +27,7 @@ export function useJar() {
       if (!alive) return;
       setCategories(cats);
       setNotes(list);
+      setLoadedFor(userId);
     })();
     return () => {
       alive = false;
@@ -61,5 +63,5 @@ export function useJar() {
     setCategories((cur) => cur.map((c) => (c.id === cat.id ? { ...c, hidden: true } : c)));
   }, []);
 
-  return { categories, notes, write, remove, newCategory, retireCategory, userId, ready };
+  return { categories, notes, write, remove, newCategory, retireCategory, userId, ready, synced: ready && loadedFor === userId };
 }

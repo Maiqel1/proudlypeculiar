@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { useSession } from "@/features/auth/session";
+import { useGate } from "@/features/auth/Gate";
 import { syncDrafts } from "@/features/auth/sync";
 import { settle } from "@/lib/motion";
 import { DESKTOP, useMedia } from "@/lib/useMedia";
@@ -35,7 +35,8 @@ export function Picker({ currentYear }: { currentYear: number }) {
   const year = useYearParam(currentYear);
   const params = useSearchParams();
   const router = useRouter();
-  const session = useSession();
+  const gate = useGate();
+  const session = gate.session;
   const userId = session.status === "in" ? session.user.id : null;
   const shared = params.get("template");
   const sharedIndex = TEMPLATES.findIndex((t) => t.id === shared);
@@ -74,7 +75,13 @@ export function Picker({ currentYear }: { currentYear: number }) {
     const base = existing ?? emptyBoard(t.id, year);
     const next = base.templateId === t.id ? base : switchTemplate(base, t);
     await saveLocalBoard(year, next);
-    router.push(boardHref("/board/edit", year, currentYear));
+    const href = boardHref("/board/edit", year, currentYear);
+    const go = () => router.push(href);
+    if (!gate.require({ title: "Now for your photos", reason: "Sign in to fill your board. Your layout is saved and waiting for you.", next: href, then: go })) {
+      setBusy(false);
+      return;
+    }
+    go();
   }
 
   const label = !existing ? "Use this layout" : existing.templateId === t.id ? "Keep filling it" : "Switch to this layout";
@@ -160,6 +167,7 @@ export function Picker({ currentYear }: { currentYear: number }) {
           Your boards &amp; memory bank
         </ButtonLink>
       </div>
+      {gate.sheet}
     </div>
   );
 }

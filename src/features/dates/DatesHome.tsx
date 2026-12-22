@@ -7,7 +7,7 @@ import { DateJarObj } from "@/components/objects/DateJarObj";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Stamp } from "@/components/ui/Stamp";
 import { SignInSheet } from "@/features/auth/SignInSheet";
-import { useSession } from "@/features/auth/session";
+import { useGate } from "@/features/auth/Gate";
 import { cn } from "@/lib/cn";
 import { PAPER } from "@/lib/palette";
 import { supabaseConfigured } from "@/lib/supabase/client";
@@ -42,8 +42,8 @@ function Burst() {
 }
 
 export function DatesHome() {
-  const session = useSession();
-  const userId = session.status === "in" ? session.user.id : null;
+  const gate = useGate();
+  const userId = gate.session.status === "in" ? gate.session.user.id : null;
   const reduced = useReducedMotion();
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const [ideas, setIdeas] = useState<DateIdea[]>(STARTER_IDEAS);
@@ -66,6 +66,7 @@ export function DatesHome() {
 
   async function pull() {
     if (busy) return;
+    if (!gate.require({ title: "Sign in to pull a date", reason: "Your dates are saved to your account, so you can log how they went later.", next: "/dates" })) return;
     setBusy(true);
     if (!reduced && scope.current) {
       await animate(scope.current, { rotate: [0, -9, 9, -7, 6, -3, 0], y: [0, -6, 0, -4, 0] }, { duration: 0.6, ease: "easeInOut" });
@@ -228,6 +229,7 @@ export function DatesHome() {
         </AnimatePresence>
       </Dialog.Root>
 
+      {gate.sheet}
       <SignInSheet
         open={signIn}
         onOpenChange={setSignIn}

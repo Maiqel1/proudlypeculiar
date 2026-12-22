@@ -13,10 +13,11 @@ type SignInSheetProps = {
   onOpenChange: (open: boolean) => void;
   title?: string;
   reason?: string;
+  next?: string;
   onSignedIn?: () => void;
 };
 
-export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason, onSignedIn }: SignInSheetProps) {
+export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason, next: nextPath, onSignedIn }: SignInSheetProps) {
   const [step, setStep] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -38,7 +39,7 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
     if (!sb) return;
     setBusy(true);
     setError(null);
-    const next = window.location.pathname + window.location.search;
+    const next = nextPath ?? window.location.pathname + window.location.search;
     const { error } = await sb.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },

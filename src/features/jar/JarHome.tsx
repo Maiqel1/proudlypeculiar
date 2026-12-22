@@ -8,15 +8,16 @@ import { createPortal } from "react-dom";
 import { Note, NoteChip } from "@/components/objects/Note";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
-import { SignInSheet } from "@/features/auth/SignInSheet";
+import { useGate } from "@/features/auth/Gate";
 import { pop } from "@/lib/motion";
 import { PAPER } from "@/lib/palette";
 import { supabaseConfigured } from "@/lib/supabase/client";
-import { DESKTOP, useMedia } from "@/lib/useMedia";
+import { DESKTOP, PHONE, useMedia } from "@/lib/useMedia";
 import { useShake } from "@/lib/useShake";
 import { JarStage, useJarSim } from "./JarStage";
 import { categoryColor, type JarNote } from "./model";
 import { NoteReader } from "./NoteReader";
+import { stashPendingNote, takePendingNote } from "./store";
 import { JAR_H, JAR_W } from "./physics";
 import { useJar } from "./useJar";
 import { WritePanel, type Draft } from "./WritePanel";
@@ -60,8 +61,11 @@ export function JarHome({ year }: { year: number }) {
   const params = useSearchParams();
   const router = useRouter();
   const desktop = useMedia(DESKTOP);
+  const phone = useMedia(PHONE);
   const wantsWrite = params.get("write") === "1";
-  const { categories, notes, userId, write, newCategory, retireCategory } = useJar();
+  const { categories, notes, userId, synced, write, newCategory, retireCategory } = useJar();
+  const gate = useGate();
+  const resumeParam = params.get("resume") === "1";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLButtonElement>(null);
   const { sim, ready, reduced } = useJarSim(canvasRef);
@@ -75,8 +79,8 @@ export function JarHome({ year }: { year: number }) {
   const [justDropped, setJustDropped] = useState(false);
   const [writing, setWriting] = useState(false);
   const [draft, setDraft] = useState<Draft>({ body: "", categoryId: null });
-  const [signIn, setSignIn] = useState(false);
-  const askedSignIn = useRef(false);
+  const [resumeFlag, setResumeFlag] = useState(false);
+  const [foldToken, setFoldToken] = useState(0);
   const shaking = useRef(false);
 
   const inJar = useMemo(() => (notes ? notes.filter((n) => !out.includes(n.id)) : null), [notes, out]);
@@ -91,6 +95,24 @@ export function JarHome({ year }: { year: number }) {
     s.sync(inJar.map((n) => ({ id: n.id, color: categoryColor(categories, n.categoryId) })));
   }, [ready, sim, inJar, categories]);
 
+  useEffect(() => {
+    if (!(resumeFlag || resumeParam) || !userId || !synced) return;
+    let alive = true;
+    (async () => {
+      const pending = await takePendingNote().catch(() => null);
+      if (!alive) return;
+      setResumeFlag(false);
+      if (resumeParam) router.replace("/jar", { scroll: false });
+      if (!pending?.body.trim()) return;
+      setDraft({ body: pending.body, categoryId: pending.categoryId });
+      if (phone) setWriting(true);
+      setFoldToken((t) => t + 1);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [resumeFlag, resumeParam, userId, synced, router, phone]);
+
   const tally = useMemo(() => {
     const counts = new Map<string, number>();
     for (const n of inJar ?? []) counts.set(n.categoryId, (counts.get(n.categoryId) ?? 0) + 1);
@@ -99,7 +121,7 @@ export function JarHome({ year }: { year: number }) {
 
   const total = notes?.length ?? 0;
   const held = inJar?.length ?? 0;
-  const sheetOpen = writing || (wantsWrite && !desktop);
+  const sheetOpen = writing || (wantsWrite && phone);
 
   function jarPoint(p: { x: number; y: number }) {
     const r = boxRef.current?.getBoundingClientRect();
@@ -116,10 +138,6 @@ export function JarHome({ year }: { year: number }) {
     if (!fresh) return;
     setPlus((p) => p + 1);
     setJustDropped(true);
-    if (!userId && supabaseConfigured && !askedSignIn.current) {
-      askedSignIn.current = true;
-      window.setTimeout(() => setSignIn(true), 1500);
-    }
   }
 
   function fly(note: JarNote, from: Spot | null, fresh: boolean) {
@@ -138,7 +156,18 @@ export function JarHome({ year }: { year: number }) {
     });
   }
 
-  function save(body: string, categoryId: string) {
+  async function save(body: string, categoryId: string) {
+    if (supabaseConfigured && !userId) {
+      await stashPendingNote({ body, categoryId });
+      closeSheet();
+      gate.require({
+        title: "Sign in to drop it in",
+        reason: "Your note is safe. Sign in and it goes straight into your jar.",
+        next: "/jar?resume=1",
+        then: () => setResumeFlag(true),
+      });
+      return null;
+    }
     return write(body, categoryId, (note) => setOut((o) => [...o, note.id]));
   }
 
@@ -335,7 +364,7 @@ export function JarHome({ year }: { year: number }) {
           <h1 id="write-heading" className="display mt-4 text-[64px] xl:text-[80px]">
             What are you grateful for?
           </h1>
-          <WritePanel {...panelProps} dark className="mt-9 max-w-[600px]" />
+          <WritePanel {...panelProps} autoFold={desktop ? foldToken : 0} dark className="mt-9 max-w-[600px]" />
         </section>
       </div>
 
@@ -343,10 +372,10 @@ export function JarHome({ year }: { year: number }) {
         open={sheetOpen}
         onOpenChange={(o) => (o ? setWriting(true) : closeSheet())}
         title={<span className="text-balance">What are you grateful for?</span>}
-        overlayClassName="bg-ink/30"
+        overlayClassName="bg-ink/30 lg:hidden"
         className="lg:hidden"
       >
-        <WritePanel {...panelProps} rows={4} />
+        <WritePanel {...panelProps} autoFold={phone ? foldToken : 0} rows={4} />
       </Sheet>
 
       {flight && (
@@ -364,12 +393,7 @@ export function JarHome({ year }: { year: number }) {
         onClose={closeReader}
         onAnother={held > 0 ? another : undefined}
       />
-      <SignInSheet
-        open={signIn}
-        onOpenChange={setSignIn}
-        title="Keep this jar"
-        reason="Sign in so your notes are saved to your account and follow you to any phone. Until then they stay on this one."
-      />
+      {gate.sheet}
     </>
   );
 }

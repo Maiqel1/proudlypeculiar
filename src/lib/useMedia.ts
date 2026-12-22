@@ -15,3 +15,4 @@ export function useMedia(query: string) {
 }
 
 export const DESKTOP = "(min-width: 1024px)";
+export const PHONE = "(max-width: 1023.98px)";

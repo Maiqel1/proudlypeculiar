@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useAnimate } from "motion/react";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useId, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/Button";
 import { ColorChip } from "@/components/ui/Chips";
 import { Plus } from "@/components/ui/icons";
@@ -17,12 +17,13 @@ type WritePanelProps = {
   categories: Category[];
   draft: Draft;
   onDraft: (draft: Draft) => void;
-  onSave: (body: string, categoryId: string) => Promise<JarNote>;
+  onSave: (body: string, categoryId: string) => Promise<JarNote | null>;
   onFolded: (note: JarNote, paper: DOMRect) => void;
   onNewCategory: (label: string, color: PaperColor) => Promise<Category>;
   onRetireCategory: (cat: Category) => Promise<void>;
   dark?: boolean;
   rows?: number;
+  autoFold?: number;
   className?: string;
 };
 
@@ -38,6 +39,7 @@ export function WritePanel({
   onRetireCategory,
   dark = false,
   rows = 5,
+  autoFold = 0,
   className,
 }: WritePanelProps) {
   const id = useId();
@@ -58,11 +60,15 @@ export function WritePanel({
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     setBusy(true);
     setError(null);
-    let note: JarNote;
+    let note: JarNote | null;
     try {
       note = await onSave(text, current.id);
     } catch {
       setError("That didn't save. Check your connection and try again.");
+      setBusy(false);
+      return;
+    }
+    if (!note) {
       setBusy(false);
       return;
     }
@@ -75,6 +81,13 @@ export function WritePanel({
     await animate(paper, { opacity: 1, y: 0 }, calm ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 16, delay: 0.5 });
     setBusy(false);
   }
+
+  const foldNow = useEffectEvent(() => void fold());
+  useEffect(() => {
+    if (!autoFold) return;
+    const t = window.setTimeout(foldNow, 450);
+    return () => window.clearTimeout(t);
+  }, [autoFold]);
 
   return (
     <div className={cn("flex flex-col", className)}>

@@ -1,24 +1,27 @@
-import { Glow } from "@/components/ui/Surfaces";
-import { Hero } from "@/features/home/Hero";
-import { SiteFooter, SiteHeader } from "@/features/home/SiteChrome";
-import { Tiles } from "@/features/home/Tiles";
-import { WhoWeAre } from "@/features/home/WhoWeAre";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+import { Landing } from "@/features/home/Landing";
+import { Place } from "@/features/place/Place";
+import type { FeatureId, LaunchState } from "@/lib/launch";
 import { getSiteClock } from "@/lib/site-clock";
 
-export default async function Home() {
-  const { boardYear, launch } = await getSiteClock();
+type HomeProps = { boardYear: number; jarYear: number; launch: Record<FeatureId, LaunchState> };
+
+async function hasSession() {
+  const store = await cookies();
+  return store.getAll().some((c) => /^sb-.+-auth-token(\.\d+)?$/.test(c.name) && c.value.length > 0);
+}
+
+async function Home(props: HomeProps) {
+  return (await hasSession()) ? <Place {...props} /> : <Landing {...props} />;
+}
+
+export default async function HomePage() {
+  const { now, boardYear, launch } = await getSiteClock();
+  const props = { boardYear, jarYear: new Date(now).getFullYear(), launch };
   return (
-    <div className="relative isolate overflow-x-clip">
-      <Glow color="#CFDAFF" strength={0.85} drift className="top-[600px] -left-40 -z-10 h-[440px] w-[520px] lg:top-[860px] lg:-left-[10%] lg:h-[600px] lg:w-[820px]" />
-      <div className="mx-auto max-w-[1600px] px-[18px] sm:px-8 lg:px-[clamp(40px,4vw,72px)]">
-        <SiteHeader />
-        <main>
-          <Hero boardYear={boardYear} />
-          <Tiles launch={launch} year={boardYear} />
-          <WhoWeAre />
-        </main>
-        <SiteFooter />
-      </div>
-    </div>
+    <Suspense fallback={<Landing {...props} />}>
+      <Home {...props} />
+    </Suspense>
   );
 }

@@ -9,9 +9,12 @@ import { MagazineObj } from "@/components/objects/MagazineObj";
 import { ChevronDown, Instagram } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { SignInSheet } from "@/features/auth/SignInSheet";
+import { useSession } from "@/features/auth/session";
 import { cn } from "@/lib/cn";
 import { FEATURES, launchState, type FeatureId } from "@/lib/launch";
 import { instagramUrl } from "@/lib/site";
+import { supabaseConfigured } from "@/lib/supabase/client";
 
 const ORDER: FeatureId[] = ["board", "jar", "dates", "cover-story"];
 
@@ -31,9 +34,30 @@ type SiteBarProps = {
 export function SiteBar({ current, dark = false, className }: SiteBarProps) {
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState(0);
+  const [signIn, setSignIn] = useState(false);
+  const session = useSession();
+  const out = supabaseConfigured && session.status === "out";
+  const signInButton = (
+    <button
+      type="button"
+      onClick={() => setSignIn(true)}
+      className={cn(
+        "flex min-h-11 items-center rounded-full px-4 text-[13px] font-extrabold whitespace-nowrap transition-transform duration-200 ease-spring hover:-translate-y-0.5 active:scale-95 lg:px-5 lg:text-[15px]",
+        dark ? "bg-white text-ink" : "bg-ink text-white",
+      )}
+    >
+      Sign in
+    </button>
+  );
 
   return (
-    <header className={cn("relative z-20 flex items-center justify-between gap-4 py-3.5 lg:py-[18px]", dark ? "text-white" : "text-ink", className)}>
+    <header
+      className={cn(
+        "relative z-20 flex items-center justify-between gap-4 py-3.5 lg:py-[18px]",
+        dark ? "text-white" : "text-ink",
+        className,
+      )}
+    >
       <Link href="/" aria-label="Proudly Peculiar Place, home" className="flex min-h-11 items-center">
         <Wordmark onDark={dark} className="lg:text-[20px] lg:tracking-[-0.045em]" />
       </Link>
@@ -68,23 +92,27 @@ export function SiteBar({ current, dark = false, className }: SiteBarProps) {
         >
           <Instagram size={18} />
         </a>
+        {out && <span className="ml-2">{signInButton}</span>}
       </nav>
 
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        onClick={() => {
-          setNow(Date.now());
-          setOpen(true);
-        }}
-        className={cn(
-          "flex min-h-11 items-center gap-1.5 rounded-full border pr-3 pl-4 text-[13px] font-extrabold transition-transform duration-200 ease-spring active:scale-95 lg:hidden",
-          dark ? "border-white/25 text-white" : "border-line bg-white text-ink",
-        )}
-      >
-        {current ? FEATURES[current].name : "Menu"}
-        <ChevronDown size={16} />
-      </button>
+      <div className="flex items-center gap-2 lg:hidden">
+        {out && !current && signInButton}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            setNow(Date.now());
+            setOpen(true);
+          }}
+          className={cn(
+            "flex min-h-11 items-center gap-1.5 rounded-full border pr-3 pl-4 text-[13px] font-extrabold whitespace-nowrap transition-transform duration-200 ease-spring active:scale-95",
+            dark ? "border-white/25 text-white" : "border-line bg-white text-ink",
+          )}
+        >
+          {current ? FEATURES[current].name : "Menu"}
+          <ChevronDown size={16} />
+        </button>
+      </div>
 
       <Sheet open={open} onOpenChange={setOpen} title="Where to?">
         <ul className="grid grid-cols-2 gap-2.5">
@@ -115,7 +143,19 @@ export function SiteBar({ current, dark = false, className }: SiteBarProps) {
             );
           })}
         </ul>
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
+        {out && (
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setSignIn(true);
+            }}
+            className="mt-3 flex min-h-12 w-full items-center justify-center rounded-full bg-accent text-[14px] font-extrabold text-white"
+          >
+            Sign in
+          </button>
+        )}
+        <div className="mt-2.5 grid grid-cols-2 gap-2.5">
           <Link
             href="/"
             onClick={() => setOpen(false)}
@@ -134,6 +174,12 @@ export function SiteBar({ current, dark = false, className }: SiteBarProps) {
           </a>
         </div>
       </Sheet>
+      <SignInSheet
+        open={signIn}
+        onOpenChange={setSignIn}
+        title="Welcome in"
+        reason="Sign in to keep your notes, boards and dates in your account, on any phone."
+      />
     </header>
   );
 }
