@@ -1,9 +1,9 @@
 import { MagazineObj } from "@/components/objects/MagazineObj";
-import { ButtonLink, buttonClass } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { CoverStoryGate } from "@/features/cover-story/Gate";
 import { MyIssues } from "@/features/cover-story/MyIssues";
 import { ToolShell } from "@/features/home/ToolShell";
-import { ORDER_OPTIONS, orderLink, type OrderOption } from "@/lib/payments";
+import { ORDER_LINK, ORDER_OPTIONS, type OrderOption } from "@/lib/payments";
 
 const STEPS = [
   { title: "Start an issue", body: "You set the cover. The invite link prints out like a ticket." },
@@ -17,18 +17,7 @@ function OptionCard({ option }: { option: OrderOption }) {
       <h3 className="text-[24px] leading-[1.05] font-black tracking-[-0.04em] lg:text-[30px]">{option.name}</h3>
       <p className="text-[16px] font-extrabold tracking-[-0.01em] text-white lg:text-[18px]">{option.line}</p>
       <p className="text-[14px] leading-[1.55] font-medium text-white/75 lg:text-[16px]">{option.body}</p>
-      {option.price && <p className="text-[20px] font-black tracking-[-0.03em] text-[#8FA4FF]">{option.price}</p>}
-      <div className="mt-auto pt-3">
-        {option.id === "diy" ? (
-          <ButtonLink href="/cover-story/new" variant="white" block>
-            Start an issue
-          </ButtonLink>
-        ) : (
-          <a href={orderLink(option.id)} target="_blank" rel="noopener noreferrer" className={buttonClass({ variant: "blue", block: true })}>
-            Order on WhatsApp
-          </a>
-        )}
-      </div>
+      {option.price && <p className="mt-auto pt-2 text-[20px] font-black tracking-[-0.03em] text-[#8FA4FF]">{option.price}</p>}
     </li>
   );
 }
@@ -67,6 +56,9 @@ export default function CoverStoryPage() {
               <OptionCard key={o.id} option={o} />
             ))}
           </ul>
+          <ButtonLink href={ORDER_LINK} target="_blank" rel="noopener noreferrer" variant="blue" block="sm" className="mt-6 lg:mt-8">
+            Get your Cover Story
+          </ButtonLink>
         </section>
 
         <section aria-labelledby="diy-heading" className="pt-12 lg:pt-20">

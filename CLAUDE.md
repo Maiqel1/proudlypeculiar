@@ -13,8 +13,8 @@ Mobile-first: most visitors arrive from Instagram/WhatsApp on mid-range Android 
 - Radix primitives only where accessibility is hard (Dialog). No shadcn, no Aceternity components.
 - `idb-keyval` holds work done before sign-in
 - Resend for all email (also Supabase's custom SMTP). Cloudflare Turnstile on public forms.
-- Phase 2: `page-flip` (flipbook), `@react-pdf/renderer` (Cover Story PDF, built in the browser with the fonts in `public/fonts/`). Cover Story is sold on WhatsApp (no Paystack until there's a registered business): `src/lib/payments.ts` holds the three options (make it yourself, we design a print-ready file, we design, print and deliver) and the prefilled WhatsApp links. Kemi unlocks paid issues at `/admin/cover-story` (emails in `ADMIN_EMAILS`).
-- Hosting: Vercel (free plan until Cover Story charges money)
+- Phase 2: `page-flip` (flipbook), `@react-pdf/renderer` (Cover Story PDF, built in the browser with the fonts in `public/fonts/`). Cover Story is sold on WhatsApp (no Paystack until there's a registered business): `src/lib/payments.ts` holds the three options (DIY, DFY Digital, DFY Print) shown as information, one "Get your Cover Story" button that opens Kemi's own wa.link (`ORDER_LINK`, she edits its message herself), and the prefilled unlock message. Kemi unlocks paid issues at `/admin/cover-story` (emails in `ADMIN_EMAILS`).
+- Hosting: Vercel (free plan until Cover Story charges money). The project is linked to the GitHub repo: every push to `main` deploys to production, so don't also run `vercel deploy`. Changing an env var needs a `vercel redeploy` to take effect.
 - Font: Montserrat only, via next/font/google
 
 ## Rendering

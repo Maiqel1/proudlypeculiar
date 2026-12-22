@@ -13,31 +13,28 @@ export type OrderOption = {
 export const ORDER_OPTIONS: OrderOption[] = [
   {
     id: "diy",
-    name: "Make it yourself",
-    line: "Our template, your people, your layout.",
-    body: "Start an issue here, send the link round and lay out the letters yourself. When it's ready, message us on WhatsApp to unlock the finished flipbook and PDF.",
+    name: "DIY",
+    line: "Make it yourself with our template.",
+    body: "Their people write in through one link, you put the pages together, and we unlock the finished flipbook and PDF.",
     price: null,
   },
   {
     id: "soft",
-    name: "We make it, you print it",
-    line: "Designed by us, sent as a print-ready file.",
+    name: "DFY Digital",
+    line: "Done for you, sent as a print-ready file.",
     body: "Send us the letters and photos and we design every page. You get the file to print wherever you are. Made for anyone outside Nigeria, or far from Abuja.",
     price: null,
   },
   {
     id: "print",
-    name: "We make it and send it",
-    line: "Designed, printed, packed and delivered.",
+    name: "DFY Print",
+    line: "Done for you, printed and delivered.",
     body: "We design it, print it, wrap it up and send it to your door, ready to hand over.",
     price: null,
   },
 ];
 
-export function orderLink(id: OrderOptionId) {
-  const option = ORDER_OPTIONS.find((o) => o.id === id) ?? ORDER_OPTIONS[0];
-  return whatsappLink(`Hi! I'd like a Cover Story: "${option.name}". Can you tell me how it works?`);
-}
+export const ORDER_LINK = "https://wa.link/6hndc1";
 
 export function unlockLink(issue: { honoree: string; slug: string }) {
   return whatsappLink(`Hi! I'd like to unlock my Cover Story for ${issue.honoree}. The issue code is ${issue.slug}.`);

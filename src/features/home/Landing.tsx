@@ -70,7 +70,7 @@ function rows(boardYear: number, jarYear: number): Row[] {
       id: "cover-story",
       line: "A magazine about one person, written by everyone who loves them.",
       body: "Start an issue for someone special and send the link round. Their people write the pages, you put it together, and it turns into a flipbook and a PDF.",
-      cta: { href: "/cover-story", label: "Start an issue" },
+      cta: { href: "/cover-story", label: "Get your Cover Story" },
       object: <MagazineObj className="h-auto w-full" />,
     },
   ];
