@@ -142,11 +142,11 @@ export function Landing({ boardYear, jarYear, launch }: LandingProps) {
             }
           />
 
-          <section id="inside" aria-labelledby="inside-heading" className="scroll-mt-6 pt-4 lg:pt-6">
-            <h2 id="inside-heading" className="sr-only">
-              What&apos;s inside
+          <section id="inside" aria-labelledby="inside-heading" className="scroll-mt-6 pt-12 lg:pt-[96px]">
+            <h2 id="inside-heading" className="display text-[32px] sm:text-[40px] lg:text-[clamp(40px,3.4vw,56px)]">
+              What&apos;s inside.
             </h2>
-            <div className="flex flex-col gap-4 lg:gap-6">
+            <div className="mt-5 flex flex-col gap-4 lg:mt-8 lg:gap-6">
               {rows(boardYear, jarYear).map((row, i) => (
                 <FeatureRow key={row.id} row={row} state={launch[row.id]} flip={i % 2 === 1} />
               ))}
