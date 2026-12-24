@@ -10,7 +10,9 @@ export const DATE_CATEGORIES: Record<DateCategory, { label: string; color: Paper
 
 export const DATE_CATEGORY_IDS = Object.keys(DATE_CATEGORIES) as DateCategory[];
 
-export type DateIdea = { id: string | null; category: DateCategory; idea: string; tip: string | null };
+export type DateIdea = { id: string | null; category: DateCategory; idea: string; tip: string | null; own?: boolean };
+
+export const IDEA_MAX = 160;
 
 export type DateLog = {
   id: string;

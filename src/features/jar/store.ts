@@ -114,6 +114,18 @@ export async function addNote(body: string, categoryId: string, userId: string |
   return { ...note, local: true };
 }
 
+export async function updateNote(note: JarNote, body: string, categoryId: string): Promise<JarNote> {
+  if (note.local) {
+    await update<LocalNote[]>(LOCAL_NOTES, (list) => (list ?? []).map((n) => (n.id === note.id ? { ...n, body, categoryId } : n)));
+    return { ...note, body, categoryId };
+  }
+  const sb = browserClient();
+  if (!sb) throw new Error("offline");
+  const { error } = await sb.from("notes").update({ body, category_id: categoryId }).eq("id", note.id);
+  if (error) throw error;
+  return { ...note, body, categoryId };
+}
+
 export async function deleteNote(note: JarNote) {
   if (note.local) {
     await update<LocalNote[]>(LOCAL_NOTES, (list) => (list ?? []).filter((n) => n.id !== note.id));

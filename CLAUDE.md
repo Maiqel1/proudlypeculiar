@@ -13,7 +13,7 @@ Mobile-first: most visitors arrive from Instagram/WhatsApp on mid-range Android 
 - Radix primitives only where accessibility is hard (Dialog). No shadcn, no Aceternity components.
 - `idb-keyval` holds work done before sign-in
 - Resend for all email (also Supabase's custom SMTP). Cloudflare Turnstile on public forms.
-- Phase 2: `page-flip` (flipbook), `@react-pdf/renderer` (Cover Story PDF, built in the browser with the fonts in `public/fonts/`). Cover Story is sold on WhatsApp (no Paystack until there's a registered business): `src/lib/payments.ts` holds the three options (DIY, DFY Digital, DFY Print) shown as information, one "Get your Cover Story" button that opens Kemi's own wa.link (`ORDER_LINK`, she edits its message herself), and the prefilled unlock message. Kemi unlocks paid issues at `/admin/cover-story` (emails in `ADMIN_EMAILS`).
+- Phase 2: `page-flip` (flipbook), `@react-pdf/renderer` (Cover Story PDF, built in the browser with the fonts in `public/fonts/`). Cover Story is sold on WhatsApp (no Paystack until there's a registered business): `src/lib/payments.ts` holds the three options (DIY, DFY Digital, DFY Print) shown as information, one "Get your Cover Story" button that opens Kemi's own wa.link (`ORDER_LINK`, she edits its message herself), and the prefilled unlock message. DIY is a template sold on Nestuge (`DIY_LINK`): people can see the sample but can't create issues on the site any more, and `/cover-story/new` redirects to `DIY_LINK`. Issues made before that still open, and Kemi unlocks them at `/admin/cover-story` (emails in `ADMIN_EMAILS`).
 - Hosting: Vercel (free plan until Cover Story charges money). The project is linked to the GitHub repo: every push to `main` deploys to production, so don't also run `vercel deploy`. Changing an env var needs a `vercel redeploy` to take effect.
 - Font: Montserrat only, via next/font/google
 
@@ -26,7 +26,7 @@ With Cache Components, any server read of cookies/headers or the current time mu
 ## Accounts
 First step free, then sign in. Signed-out visitors get the landing page at `/`; signed-in people get their own place there.
 In each tool a visitor can take the first step (pick a board layout, write a note, look at the date jar, read about
-Cover Story), then signs in to go further: fill the board, drop the note in, pull a date, create an issue. Archives are
+Cover Story), then signs in to go further: fill the board, drop the note in, pull a date or add their own date idea. Archives are
 sign-in only. Sign-in is Google or a 6-digit email code (not a magic link). What they started waits in IndexedDB and
 carries on right after sign-in. Cover Story contributors still need no account.
 
@@ -63,6 +63,7 @@ They are mockups, not production code: rebuild them as React components, don't c
 - Gratitude Jar categories: green = God showing up, pink = God using people, yellow = my own plans coming through.
   Users can add up to 6 of their own (name + a paper colour).
 - Solo Date categories: pink = indoor, green = low-budget outdoor, yellow = high-budget outdoor.
+  Signed-in people can add their own ideas (`date_ideas.user_id`); only they can pull them. Shared ideas have no user_id.
 
 ## Board export
 Templates are data (`src/features/board/templates.ts`, 1080×1920). The editor renders them as DOM; export redraws the same
@@ -77,5 +78,5 @@ data on a canvas. Never screenshot the DOM. The archive stores board data and a 
 6. Reminder emails, then Solo Date Jar (Jan 14), then Cover Story (late Jan, no payments yet)
 
 ## Open items (from the client)
-- IG handle, Cover Story prices for the three options, Kemi's admin email, final "who we are" copy, the Solo Date ideas themselves
+- IG handle, Cover Story prices for the three options, the Nestuge link for the DIY template, final "who we are" copy, the Solo Date ideas themselves
 - Confirm the client is @Kemilois (author of the Classic layout)

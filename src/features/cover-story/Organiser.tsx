@@ -8,6 +8,7 @@ import { FilterTabs } from "@/components/ui/Chips";
 import { Input, Label, Select, Textarea } from "@/components/ui/Field";
 import { ArrowLeft } from "@/components/ui/icons";
 import { Stamp } from "@/components/ui/Stamp";
+import { TwoTap } from "@/components/ui/TwoTap";
 import { SignInSheet } from "@/features/auth/SignInSheet";
 import { useSession } from "@/features/auth/session";
 import { cn } from "@/lib/cn";
@@ -26,7 +27,7 @@ import {
   type Section,
   type Submission,
 } from "./model";
-import { CoverPicker, OccasionChips } from "./NewIssue";
+import { CoverPicker, OccasionChips } from "./CoverFields";
 import { buildPages, inBook, issueMeta } from "./pages";
 import { PdfButton } from "./PdfButton";
 import { PublishBar } from "./PublishBar";
@@ -81,28 +82,6 @@ function MoveButtons({ index, count, onMove, name }: { index: number; count: num
         <Arrow up={false} />
       </button>
     </span>
-  );
-}
-
-function TwoTap({ label, confirm, onConfirm, className }: { label: string; confirm: string; onConfirm: () => void; className?: string }) {
-  const [armed, setArmed] = useState(false);
-  useEffect(() => {
-    if (!armed) return;
-    const t = window.setTimeout(() => setArmed(false), 3500);
-    return () => window.clearTimeout(t);
-  }, [armed]);
-  return (
-    <Button
-      variant={armed ? "ink" : "soft"}
-      size="sm"
-      className={className}
-      onClick={() => {
-        if (armed) onConfirm();
-        else setArmed(true);
-      }}
-    >
-      {armed ? confirm : label}
-    </Button>
   );
 }
 

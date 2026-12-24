@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Button, ButtonLink, IconButton } from "@/components/ui/Button";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import { useGate } from "@/features/auth/Gate";
@@ -44,6 +44,7 @@ export function Picker({ currentYear }: { currentYear: number }) {
   const [active, setActive] = useState(Math.max(0, sharedIndex));
   const [existing, setExisting] = useState<BoardData | null>(null);
   const [busy, setBusy] = useState(false);
+  const [leaving, startLeaving] = useTransition();
   const n = TEMPLATES.length;
   const t = TEMPLATES[active];
   const wide = useMedia(DESKTOP);
@@ -75,14 +76,10 @@ export function Picker({ currentYear }: { currentYear: number }) {
     setBusy(true);
     const base = existing ?? emptyBoard(t.id, year);
     const next = base.templateId === t.id ? base : switchTemplate(base, t);
-    await saveLocalBoard(year, next);
+    await saveLocalBoard(year, next).finally(() => setBusy(false));
     const href = boardHref("/board/edit", year, currentYear);
-    const go = () => router.push(href);
-    if (!gate.require({ title: "Now for your photos", reason: "Sign in to fill your board. Your layout is saved and waiting for you.", next: href, then: go })) {
-      setBusy(false);
-      return;
-    }
-    go();
+    const go = () => startLeaving(() => router.push(href));
+    if (gate.require({ title: "Now for your photos", reason: "Sign in to fill your board. Your layout is saved and waiting for you.", next: href, then: go })) go();
   }
 
   const label = !existing ? "Use this layout" : existing.templateId === t.id ? "Keep filling it" : "Switch to this layout";
@@ -166,7 +163,7 @@ export function Picker({ currentYear }: { currentYear: number }) {
       </div>
 
       <div className="mt-auto flex flex-col gap-2 pt-6 pb-[max(24px,env(safe-area-inset-bottom))] lg:col-start-1 lg:row-start-3 lg:mt-0 lg:max-w-[460px] lg:self-start lg:pt-8 lg:pb-0">
-        <Button variant="ink" size="lg" block onClick={choose} disabled={busy}>
+        <Button variant="ink" size="lg" block onClick={choose} disabled={busy || leaving}>
           {label}
         </Button>
         <ButtonLink href="/board/archive" variant="link" size="md">

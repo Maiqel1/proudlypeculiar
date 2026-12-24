@@ -5,7 +5,7 @@ import { useSession } from "@/features/auth/session";
 import { syncDrafts } from "@/features/auth/sync";
 import type { PaperColor } from "@/lib/palette";
 import { DEFAULT_CATEGORIES, type Category, type JarNote } from "./model";
-import { addCategory, addNote, deleteNote, hideCategory, listCategories, listNotes } from "./store";
+import { addCategory, addNote, deleteNote, hideCategory, listCategories, listNotes, updateNote } from "./store";
 
 export function useJar() {
   const session = useSession();
@@ -44,6 +44,12 @@ export function useJar() {
     [userId],
   );
 
+  const edit = useCallback(async (note: JarNote, body: string, categoryId: string) => {
+    const next = await updateNote(note, body, categoryId);
+    setNotes((cur) => (cur ?? []).map((n) => (n.id === note.id ? next : n)));
+    return next;
+  }, []);
+
   const remove = useCallback(async (note: JarNote) => {
     await deleteNote(note);
     setNotes((cur) => (cur ?? []).filter((n) => n.id !== note.id));
@@ -63,5 +69,5 @@ export function useJar() {
     setCategories((cur) => cur.map((c) => (c.id === cat.id ? { ...c, hidden: true } : c)));
   }, []);
 
-  return { categories, notes, write, remove, newCategory, retireCategory, userId, ready, synced: ready && loadedFor === userId };
+  return { categories, notes, write, edit, remove, newCategory, retireCategory, userId, ready, synced: ready && loadedFor === userId };
 }

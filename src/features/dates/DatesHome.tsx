@@ -13,8 +13,9 @@ import { PAPER } from "@/lib/palette";
 import { supabaseConfigured } from "@/lib/supabase/client";
 import { useShake } from "@/lib/useShake";
 import { DATE_CATEGORIES, DATE_CATEGORY_IDS, STARTER_IDEAS, type DateCategory, type DateIdea } from "./model";
+import { OwnIdeasSheet } from "./OwnIdeas";
 import { ScrollCard } from "./ScrollCard";
-import { acceptIdea, listIdeas } from "./store";
+import { acceptIdea, addIdea, listIdeas, removeIdea } from "./store";
 
 type Filter = DateCategory | "any";
 
@@ -53,8 +54,11 @@ export function DatesHome() {
   const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [signIn, setSignIn] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const sessionReady = gate.session.status !== "loading";
 
   useEffect(() => {
+    if (!sessionReady) return;
     let alive = true;
     listIdeas()
       .then((list) => alive && setIdeas(list))
@@ -62,7 +66,12 @@ export function DatesHome() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [sessionReady, userId]);
+
+  function openAdding() {
+    if (gate.require({ title: "Sign in to add your own", reason: "Your ideas are saved to your account and go in the jar with ours.", next: "/dates", then: () => setAdding(true) }))
+      setAdding(true);
+  }
 
   async function pull() {
     if (busy) return;
@@ -151,9 +160,14 @@ export function DatesHome() {
           <Button variant="ink" size="lg" block onClick={() => void shakeButton()} disabled={busy}>
             Shake for a date
           </Button>
-          <ButtonLink href="/dates/log" variant="link" size="md">
-            Your dates
-          </ButtonLink>
+          <div className="flex justify-center gap-2">
+            <ButtonLink href="/dates/log" variant="link" size="md">
+              Your dates
+            </ButtonLink>
+            <Button variant="link" size="md" onClick={openAdding}>
+              Add your own idea
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -229,6 +243,19 @@ export function DatesHome() {
         </AnimatePresence>
       </Dialog.Root>
 
+      <OwnIdeasSheet
+        open={adding}
+        onOpenChange={setAdding}
+        ideas={ideas}
+        onAdd={async (input) => {
+          const made = await addIdea(input);
+          setIdeas((cur) => [...cur, made]);
+        }}
+        onRemove={async (idea) => {
+          await removeIdea(idea);
+          setIdeas((cur) => cur.filter((i) => i.id !== idea.id));
+        }}
+      />
       {gate.sheet}
       <SignInSheet
         open={signIn}

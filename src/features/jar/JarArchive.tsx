@@ -19,7 +19,7 @@ const noop = () => () => {};
 const TILTS = [-1.6, 1.2, -0.6, 1.8, -1.1, 0.7];
 
 export function JarArchive({ year }: { year: number }) {
-  const { categories, notes, userId } = useJar();
+  const { categories, notes, userId, edit, remove } = useJar();
   const [filter, setFilter] = useState("all");
   const [shownYear, setShownYear] = useState(year);
   const [reading, setReading] = useState<JarNote | null>(null);
@@ -155,7 +155,19 @@ export function JarArchive({ year }: { year: number }) {
         )}
       </div>
 
-      <NoteReader note={reading} categories={categories} onClose={() => setReading(null)} />
+      <NoteReader
+        note={reading}
+        categories={categories}
+        onClose={() => setReading(null)}
+        onEdit={async (body, categoryId) => {
+          if (reading) setReading(await edit(reading, body, categoryId));
+        }}
+        onDelete={async () => {
+          if (!reading) return;
+          await remove(reading);
+          setReading(null);
+        }}
+      />
       <SignInSheet open={signIn} onOpenChange={setSignIn} title="Keep this jar" />
     </>
   );

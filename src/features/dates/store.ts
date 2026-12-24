@@ -41,13 +41,40 @@ function fromRow(r: Row): DateLog {
 
 const COLS = "id, idea_id, idea_text, category, accepted_at, logged_at, body, rating, photo_paths";
 
+type IdeaRow = { id: string; category: string; idea: string; tip: string | null; user_id: string | null };
+
+const IDEA_COLS = "id, category, idea, tip, user_id";
+
+function ideaFromRow(r: IdeaRow): DateIdea {
+  return { id: r.id, category: r.category as DateCategory, idea: r.idea, tip: r.tip ?? null, own: r.user_id !== null };
+}
+
 export async function listIdeas(): Promise<DateIdea[]> {
   const sb = browserClient();
   if (!sb) return STARTER_IDEAS;
-  const { data } = await sb.from("date_ideas").select("id, category, idea, tip");
-  const rows = (data ?? []).filter((r) => isCategory(r.category as string));
-  if (rows.length === 0) return STARTER_IDEAS;
-  return rows.map((r) => ({ id: r.id as string, category: r.category as DateCategory, idea: r.idea as string, tip: (r.tip as string) ?? null }));
+  const { data } = await sb.from("date_ideas").select(IDEA_COLS).order("created_at");
+  const rows = ((data ?? []) as IdeaRow[]).filter((r) => isCategory(r.category)).map(ideaFromRow);
+  const shared = rows.filter((r) => !r.own);
+  return [...(shared.length ? shared : STARTER_IDEAS), ...rows.filter((r) => r.own)];
+}
+
+export async function addIdea(input: { category: DateCategory; idea: string; tip: string }): Promise<DateIdea> {
+  const sb = browserClient();
+  if (!sb) throw new Error("not configured");
+  const { data, error } = await sb
+    .from("date_ideas")
+    .insert({ category: input.category, idea: input.idea, tip: input.tip || null })
+    .select(IDEA_COLS)
+    .single();
+  if (error) throw error;
+  return ideaFromRow(data as IdeaRow);
+}
+
+export async function removeIdea(idea: DateIdea) {
+  const sb = browserClient();
+  if (!sb || !idea.id) return;
+  const { error } = await sb.from("date_ideas").delete().eq("id", idea.id);
+  if (error) throw error;
 }
 
 async function localLogs(): Promise<DateLog[]> {

@@ -63,7 +63,7 @@ export function JarHome({ year }: { year: number }) {
   const desktop = useMedia(DESKTOP);
   const phone = useMedia(PHONE);
   const wantsWrite = params.get("write") === "1";
-  const { categories, notes, userId, synced, write, newCategory, retireCategory } = useJar();
+  const { categories, notes, userId, synced, write, edit, remove, newCategory, retireCategory } = useJar();
   const gate = useGate();
   const resumeParam = params.get("resume") === "1";
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -392,6 +392,16 @@ export function JarHome({ year }: { year: number }) {
         categories={categories}
         onClose={closeReader}
         onAnother={held > 0 ? another : undefined}
+        onEdit={async (body, categoryId) => {
+          if (reading) setReading(await edit(reading, body, categoryId));
+        }}
+        onDelete={async () => {
+          const note = reading;
+          if (!note) return;
+          await remove(note);
+          setReading(null);
+          setOut((o) => o.filter((id) => id !== note.id));
+        }}
       />
       {gate.sheet}
     </>

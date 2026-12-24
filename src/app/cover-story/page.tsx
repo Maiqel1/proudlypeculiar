@@ -1,17 +1,10 @@
-import Link from "next/link";
 import { MagazineObj } from "@/components/objects/MagazineObj";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/icons";
 import { CoverStoryGate } from "@/features/cover-story/Gate";
 import { MyIssues } from "@/features/cover-story/MyIssues";
 import { ToolShell } from "@/features/home/ToolShell";
-import { ORDER_LINK, ORDER_OPTIONS, type OrderOption } from "@/lib/payments";
-
-const STEPS = [
-  { title: "Start an issue", body: "You set the cover. The invite link prints out like a ticket." },
-  { title: "Friends write in", body: "No account needed. A letter, up to 3 photos, send. It drops into the press tray." },
-  { title: "The flipbook", body: "Pages lay themselves out. Grab a corner and it curls; let go and it turns." },
-];
+import { DIY_LINK, ORDER_LINK, ORDER_OPTIONS, type OrderOption } from "@/lib/payments";
 
 function OptionCard({ option }: { option: OrderOption }) {
   return (
@@ -23,13 +16,15 @@ function OptionCard({ option }: { option: OrderOption }) {
         <div className="mt-auto flex flex-col items-start gap-1 pt-2">
           {option.price && <p className="text-[20px] font-black tracking-[-0.03em] text-[#8FA4FF]">{option.price}</p>}
           {option.id === "diy" && (
-            <Link
-              href="/cover-story/new"
+            <a
+              href={DIY_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 text-[15px] font-extrabold text-[#8FA4FF] underline-offset-4 hover:underline lg:text-[16px]"
             >
-              Start your DIY issue
+              Get the DIY template
               <ArrowRight size={16} />
-            </Link>
+            </a>
           )}
         </div>
       )}
@@ -74,25 +69,6 @@ export default function CoverStoryPage() {
           <ButtonLink href={ORDER_LINK} target="_blank" rel="noopener noreferrer" variant="blue" block="sm" className="mt-6 lg:mt-8">
             Get your Cover Story
           </ButtonLink>
-        </section>
-
-        <section aria-labelledby="diy-heading" className="pt-12 lg:pt-20">
-          <h2 id="diy-heading" className="text-[22px] font-black tracking-[-0.03em] lg:text-[28px]">
-            Making it yourself
-          </h2>
-          <ol className="mt-5 grid gap-5 sm:grid-cols-3 lg:mt-8 lg:gap-10">
-            {STEPS.map((s, i) => (
-              <li key={s.title}>
-                <div className="flex items-center gap-2.5">
-                  <span className="grid size-[26px] place-items-center rounded-full bg-white text-[12px] font-extrabold text-ink">
-                    {i + 1}
-                  </span>
-                  <span className="text-[18px] font-extrabold tracking-[-0.02em] lg:text-[22px]">{s.title}</span>
-                </div>
-                <p className="mt-1.5 text-[14px] leading-[1.5] font-medium text-white/75 lg:text-[16px]">{s.body}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <div className="pt-10 pb-[max(32px,env(safe-area-inset-bottom))] lg:pt-16">

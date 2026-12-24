@@ -15,7 +15,7 @@ export const ORDER_OPTIONS: OrderOption[] = [
     id: "diy",
     name: "DIY",
     line: "Make it yourself with our template.",
-    body: "Their people write in through one link, you put the pages together, and we unlock the finished flipbook and PDF.",
+    body: "Get our template, fill it with letters and photos from their people, then print it or send it round yourself.",
     price: null,
   },
   {
@@ -35,6 +35,8 @@ export const ORDER_OPTIONS: OrderOption[] = [
 ];
 
 export const ORDER_LINK = "https://wa.link/6hndc1";
+
+export const DIY_LINK = ORDER_LINK;
 
 export function unlockLink(issue: { honoree: string; slug: string }) {
   return whatsappLink(`Hi! I'd like to unlock my Cover Story for ${issue.honoree}. The issue code is ${issue.slug}.`);
