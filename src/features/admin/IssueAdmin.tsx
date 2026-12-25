@@ -5,21 +5,9 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Field";
 import { useSession } from "@/features/auth/session";
 import { occasionLabel, type Occasion } from "@/features/cover-story/model";
-import { browserClient } from "@/lib/supabase/client";
+import { call } from "./call";
 
 type Row = { id: string; slug: string; honoree: string; occasion: Occasion; unlocked: boolean; published: boolean; created_at: string };
-
-async function call(path: string, init?: RequestInit) {
-  const { data } = (await browserClient()?.auth.getSession()) ?? { data: { session: null } };
-  const token = data.session?.access_token;
-  const res = await fetch(path, {
-    ...init,
-    headers: { ...(init?.headers ?? {}), "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(typeof body.error === "string" ? body.error : "Something went wrong.");
-  return body;
-}
 
 export function IssueAdmin() {
   const session = useSession();

@@ -63,6 +63,10 @@ export default function PrivacyPage() {
 
       <Section title="Cookies">
         <p>We use cookies only to keep you signed in. No analytics cookies and no ad cookies.</p>
+        <p>
+          We count visits ourselves, without cookies: each day we add up how many times each page was opened and which site sent people
+          here. Your browser remembers that site until you close the tab, so a visit is counted once. We never record who you are.
+        </p>
       </Section>
 
       <Section title="How long we keep it">

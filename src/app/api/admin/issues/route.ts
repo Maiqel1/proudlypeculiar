@@ -1,28 +1,9 @@
-import { adminClient } from "@/lib/supabase/admin";
+import { authoriseAdmin } from "@/lib/admin-auth";
 
 const COLUMNS = "id, slug, honoree, occasion, unlocked, published, created_at";
 
-function admins() {
-  return (process.env.ADMIN_EMAILS ?? "")
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-}
-
-async function authorise(request: Request) {
-  const db = adminClient();
-  const list = admins();
-  if (!db || !list.length) return { error: Response.json({ error: "Admin isn't set up." }, { status: 503 }) };
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
-  if (!token) return { error: Response.json({ error: "Sign in first." }, { status: 401 }) };
-  const { data } = await db.auth.getUser(token);
-  const email = data.user?.email?.toLowerCase();
-  if (!email || !list.includes(email)) return { error: Response.json({ error: "Not allowed." }, { status: 403 }) };
-  return { db };
-}
-
 export async function GET(request: Request) {
-  const auth = await authorise(request);
+  const auth = await authoriseAdmin(request);
   if (auth.error) return auth.error;
   const q = (new URL(request.url).searchParams.get("q") ?? "").trim().toLowerCase().slice(0, 60);
   let query = auth.db.from("issues").select(COLUMNS).order("created_at", { ascending: false }).limit(50);
@@ -36,7 +17,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const auth = await authorise(request);
+  const auth = await authoriseAdmin(request);
   if (auth.error) return auth.error;
   const body = (await request.json().catch(() => null)) as { id?: unknown; unlocked?: unknown } | null;
   if (!body || typeof body.id !== "string" || typeof body.unlocked !== "boolean")

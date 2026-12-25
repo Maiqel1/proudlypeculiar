@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Providers } from "@/components/Providers";
+import { VisitCounter } from "@/components/VisitCounter";
 import { montserrat } from "@/lib/fonts";
 import "./globals.css";
 
@@ -29,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en-GB" className={montserrat.variable}>
       <body className="min-h-dvh">
         <Providers>{children}</Providers>
+        <Suspense fallback={null}>
+          <VisitCounter />
+        </Suspense>
       </body>
     </html>
   );
