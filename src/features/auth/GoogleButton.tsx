@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/Button";
+import { Google } from "@/components/ui/icons";
 
-type GoogleId = {
-  initialize: (opts: Record<string, unknown>) => void;
-  renderButton: (el: HTMLElement, opts: Record<string, unknown>) => void;
-};
+type CodeClient = { requestCode: () => void };
+type CodeResponse = { code?: string; error?: string };
 
 declare global {
   interface Window {
-    google?: { accounts: { id: GoogleId } };
+    google?: { accounts: { oauth2: { initCodeClient: (opts: Record<string, unknown>) => CodeClient } } };
   }
 }
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
-export const googleButtonEnabled = Boolean(CLIENT_ID);
+export const googlePopupEnabled = Boolean(CLIENT_ID);
 
 let loader: Promise<void> | null = null;
 
@@ -35,62 +35,58 @@ function loadGoogle() {
   return loader;
 }
 
-async function makeNonce() {
-  const raw = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
-  const hashed = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
-  return { raw, hashed };
-}
-
 type GoogleButtonProps = {
-  onCredential: (token: string, nonce: string) => void;
-  onUnavailable: () => void;
+  disabled?: boolean;
+  onStart: () => void;
+  onCode: (code: string) => void;
+  onCancel: () => void;
+  onRedirect: () => void;
 };
 
-export function GoogleButton({ onCredential, onUnavailable }: GoogleButtonProps) {
-  const el = useRef<HTMLDivElement>(null);
-  const handlers = useRef({ onCredential, onUnavailable });
+export function GoogleButton({ disabled, onStart, onCode, onCancel, onRedirect }: GoogleButtonProps) {
+  const client = useRef<CodeClient | null>(null);
+  const handlers = useRef({ onCode, onCancel, onRedirect });
 
   useEffect(() => {
-    handlers.current = { onCredential, onUnavailable };
-  }, [onCredential, onUnavailable]);
+    handlers.current = { onCode, onCancel, onRedirect };
+  }, [onCode, onCancel, onRedirect]);
 
   useEffect(() => {
     if (!CLIENT_ID) return;
     let cancelled = false;
-    (async () => {
-      try {
-        const [nonce] = await Promise.all([makeNonce(), loadGoogle()]);
-        const id = window.google?.accounts.id;
-        const box = el.current;
-        if (cancelled || !box) return;
-        if (!id) throw new Error("google missing");
-        id.initialize({
+    loadGoogle()
+      .then(() => {
+        const oauth = window.google?.accounts.oauth2;
+        if (cancelled || !oauth) return;
+        client.current = oauth.initCodeClient({
           client_id: CLIENT_ID,
-          nonce: nonce.hashed,
+          scope: "openid email profile",
           ux_mode: "popup",
-          itp_support: true,
-          callback: (r: { credential?: string }) => {
-            if (r.credential) handlers.current.onCredential(r.credential, nonce.raw);
-          },
+          select_account: true,
+          callback: (r: CodeResponse) => (r.code ? handlers.current.onCode(r.code) : handlers.current.onCancel()),
+          error_callback: (e: { type?: string }) =>
+            e.type === "popup_failed_to_open" ? handlers.current.onRedirect() : handlers.current.onCancel(),
         });
-        id.renderButton(box, {
-          type: "standard",
-          theme: "outline",
-          size: "large",
-          shape: "pill",
-          text: "continue_with",
-          logo_alignment: "center",
-          width: Math.min(400, Math.round(box.clientWidth)),
-        });
-      } catch {
-        if (!cancelled) handlers.current.onUnavailable();
-      }
-    })();
+      })
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return <div ref={el} className="flex min-h-11 w-full justify-center" />;
+  function start() {
+    if (!client.current) {
+      onRedirect();
+      return;
+    }
+    onStart();
+    client.current.requestCode();
+  }
+
+  return (
+    <Button variant="outline" block onClick={start} disabled={disabled}>
+      <Google />
+      Continue with Google
+    </Button>
+  );
 }

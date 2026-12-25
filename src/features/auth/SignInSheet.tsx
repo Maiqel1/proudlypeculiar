@@ -7,7 +7,7 @@ import { Input, Label } from "@/components/ui/Field";
 import { Google } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { browserClient, supabaseConfigured } from "@/lib/supabase/client";
-import { GoogleButton, googleButtonEnabled } from "./GoogleButton";
+import { GoogleButton, googlePopupEnabled } from "./GoogleButton";
 
 type SignInSheetProps = {
   open: boolean;
@@ -25,7 +25,6 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
   const [token, setToken] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [googleDown, setGoogleDown] = useState(false);
 
   function close(next: boolean) {
     onOpenChange(next);
@@ -52,12 +51,23 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
     }
   }
 
-  async function googleToken(idToken: string, nonce: string) {
+  async function googleCode(code: string) {
     const sb = browserClient();
     if (!sb) return;
-    setBusy(true);
     setError(null);
-    const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: idToken, nonce });
+    const res = await fetch("/api/auth/google", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code }),
+    }).catch(() => null);
+    if (res?.status === 503) {
+      await google();
+      return;
+    }
+    const tokens = res?.ok ? ((await res.json()) as { idToken: string; accessToken: string | null }) : null;
+    const { error } = tokens
+      ? await sb.auth.signInWithIdToken({ provider: "google", token: tokens.idToken, access_token: tokens.accessToken ?? undefined })
+      : { error: true };
     setBusy(false);
     if (error) {
       setError("Google sign-in didn't work. Try again, or use your email.");
@@ -114,8 +124,17 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
         </p>
       ) : step === "email" ? (
         <div className="flex flex-col gap-4">
-          {googleButtonEnabled && !googleDown ? (
-            <GoogleButton onCredential={googleToken} onUnavailable={() => setGoogleDown(true)} />
+          {googlePopupEnabled ? (
+            <GoogleButton
+              disabled={busy}
+              onStart={() => {
+                setBusy(true);
+                setError(null);
+              }}
+              onCode={(code) => void googleCode(code)}
+              onCancel={() => setBusy(false)}
+              onRedirect={() => void google()}
+            />
           ) : (
             <Button variant="outline" block onClick={google} disabled={busy}>
               <Google />
