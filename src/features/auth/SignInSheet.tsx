@@ -7,6 +7,7 @@ import { Input, Label } from "@/components/ui/Field";
 import { Google } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { browserClient, supabaseConfigured } from "@/lib/supabase/client";
+import { GoogleButton, googleButtonEnabled } from "./GoogleButton";
 
 type SignInSheetProps = {
   open: boolean;
@@ -24,6 +25,7 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
   const [token, setToken] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [googleDown, setGoogleDown] = useState(false);
 
   function close(next: boolean) {
     onOpenChange(next);
@@ -48,6 +50,21 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
       setError("Google sign-in didn't start. Try email instead.");
       setBusy(false);
     }
+  }
+
+  async function googleToken(idToken: string, nonce: string) {
+    const sb = browserClient();
+    if (!sb) return;
+    setBusy(true);
+    setError(null);
+    const { error } = await sb.auth.signInWithIdToken({ provider: "google", token: idToken, nonce });
+    setBusy(false);
+    if (error) {
+      setError("Google sign-in didn't work. Try again, or use your email.");
+      return;
+    }
+    close(false);
+    onSignedIn?.();
   }
 
   async function sendCode(e: FormEvent) {
@@ -97,10 +114,14 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
         </p>
       ) : step === "email" ? (
         <div className="flex flex-col gap-4">
-          <Button variant="outline" block onClick={google} disabled={busy}>
-            <Google />
-            Continue with Google
-          </Button>
+          {googleButtonEnabled && !googleDown ? (
+            <GoogleButton onCredential={googleToken} onUnavailable={() => setGoogleDown(true)} />
+          ) : (
+            <Button variant="outline" block onClick={google} disabled={busy}>
+              <Google />
+              Continue with Google
+            </Button>
+          )}
           <div className="flex items-center gap-3 text-[12px] font-bold text-faint">
             <span className="h-px flex-1 bg-line" />
             or use your email
