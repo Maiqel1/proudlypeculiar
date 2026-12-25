@@ -42,6 +42,7 @@
   --animate-drift-slow: drift 24s ease-in-out -7s infinite alternate;
   --animate-peek: peek 3s ease-in-out infinite;
   --animate-swing: swing 2.8s ease-in-out infinite;
+  --animate-tug: tug 3.8s ease-in-out infinite;
   --animate-breathe: breathe 4s ease-in-out infinite;
   --animate-bob: bob 3.2s ease-in-out infinite;
   --animate-nudge: nudge 4s ease-in-out infinite;
@@ -60,8 +61,15 @@
     to { transform: translate(8%, 6%) scale(1.18); }
   }
   @keyframes peek {
-    0%, 100% { transform: translateY(14px); }
+    0%, 100% { transform: translateY(10%); }
     50% { transform: translateY(0); }
+  }
+  @keyframes tug {
+    0%, 70%, 100% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(-3%) rotate(-3deg); }
+    80% { transform: translateY(0) rotate(3deg); }
+    85% { transform: translateY(-1.5%) rotate(-2deg); }
+    90% { transform: translateY(0) rotate(0deg); }
   }
   @keyframes swing {
     0%, 100% { transform: rotate(-6deg); }

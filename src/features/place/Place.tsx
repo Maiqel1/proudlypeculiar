@@ -6,6 +6,7 @@ import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "re
 import { BoardObj } from "@/components/objects/BoardObj";
 import { DateJarObj } from "@/components/objects/DateJarObj";
 import { JarObj } from "@/components/objects/JarObj";
+import { SealedMagazine, WrappedJar } from "@/components/objects/Locked";
 import { MagazineObj } from "@/components/objects/MagazineObj";
 import { NoteChip } from "@/components/objects/Note";
 import { ButtonLink } from "@/components/ui/Button";
@@ -175,7 +176,7 @@ function DatesCard({ state, uid }: { state: LaunchState; uid: string | null }) {
   const dates = useLoaded<DateLog[]>(state.open && uid ? `${uid}:dates` : null, () => listDates(true));
   const next = dates?.find((d) => !d.loggedAt);
   return (
-    <SmallCard id="place-dates" title={FEATURES.dates.name} object={<DateJarObj className="h-auto w-full" />}>
+    <SmallCard id="place-dates" title={FEATURES.dates.name} object={state.open ? <DateJarObj className="h-auto w-full" /> : <WrappedJar className="w-full" />}>
       {!state.open ? (
         <p>Opens {FEATURES.dates.opensPhrase}. We&apos;ll have a jar full of ideas ready.</p>
       ) : (
@@ -193,7 +194,7 @@ function DatesCard({ state, uid }: { state: LaunchState; uid: string | null }) {
 function CoverStoryCard({ state, uid }: { state: LaunchState; uid: string | null }) {
   const issues = useLoaded<Issue[]>(state.open && uid ? `${uid}:issues` : null, listMyIssues);
   return (
-    <SmallCard id="place-cover" title={FEATURES["cover-story"].name} object={<MagazineObj className="h-auto w-full" />}>
+    <SmallCard id="place-cover" title={FEATURES["cover-story"].name} object={state.open ? <MagazineObj className="h-auto w-full" /> : <SealedMagazine className="w-full" />}>
       {!state.open ? (
         <p>Opens {FEATURES["cover-story"].opensPhrase}. Start thinking about who deserves the cover.</p>
       ) : (

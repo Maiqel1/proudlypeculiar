@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { BoardObj } from "@/components/objects/BoardObj";
 import { DateJarObj } from "@/components/objects/DateJarObj";
 import { JarObj } from "@/components/objects/JarObj";
+import { SealedMagazine, WrappedJar } from "@/components/objects/Locked";
 import { MagazineObj } from "@/components/objects/MagazineObj";
 import { NoteChip } from "@/components/objects/Note";
 import { ButtonLink } from "@/components/ui/Button";
@@ -76,9 +77,16 @@ function rows(boardYear: number, jarYear: number): Row[] {
   ];
 }
 
+function lockedObject(id: FeatureId, daysLeft: number) {
+  if (id === "dates") return <WrappedJar daysLeft={daysLeft} className="w-full" />;
+  if (id === "cover-story") return <SealedMagazine className="w-full" />;
+  return null;
+}
+
 function FeatureRow({ row, state, flip }: { row: Row; state: LaunchState; flip: boolean }) {
   const f = FEATURES[row.id];
   const dark = row.dark ?? false;
+  const locked = state.open ? null : lockedObject(row.id, state.daysLeft);
   return (
     <article
       aria-labelledby={`f-${row.id}`}
@@ -90,9 +98,11 @@ function FeatureRow({ row, state, flip }: { row: Row; state: LaunchState; flip: 
       {dark && <Glow color="#3B5BFF" strength={0.6} drift className="top-[8%] -left-24 -z-10 h-[420px] w-[520px]" />}
       <div className={cn("grid place-items-center px-6 pt-10 pb-2 lg:p-14", flip && "lg:order-2")}>
         <Tilt className="w-[min(230px,58vw)] lg:w-[min(360px,78%)]">
-          <div className="motion-safe:animate-bob" style={{ animationDelay: flip ? "-1.4s" : "0s" }}>
-            {row.object}
-          </div>
+          {locked ?? (
+            <div className="motion-safe:animate-bob" style={{ animationDelay: flip ? "-1.4s" : "0s" }}>
+              {row.object}
+            </div>
+          )}
         </Tilt>
       </div>
       <div className="flex flex-col justify-center gap-4 px-6 pt-6 pb-9 lg:gap-5 lg:px-14 lg:py-16">

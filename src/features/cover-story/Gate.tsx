@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ComingSoon } from "@/components/ComingSoon";
-import { MagazineObj } from "@/components/objects/MagazineObj";
+import { SealedMagazine } from "@/components/objects/Locked";
 import { FEATURES } from "@/lib/launch";
 import { getSiteClock } from "@/lib/site-clock";
 
@@ -12,7 +12,7 @@ export async function CoverStoryGate({ children }: { children: ReactNode }) {
         dark
         feature={{ ...FEATURES["cover-story"], id: "cover-story" }}
         daysLeft={launch["cover-story"].daysLeft}
-        object={<MagazineObj className="h-full w-auto" />}
+        object={<SealedMagazine className="h-full" />}
       />
     );
   }
