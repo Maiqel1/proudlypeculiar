@@ -107,7 +107,7 @@ export function Exporter({ currentYear }: { currentYear: number }) {
 
   async function shareLayout() {
     if (!board) return;
-    const url = `${window.location.origin}/board?template=${board.templateId}`;
+    const url = `${window.location.origin}/board?template=${board.templateId}&src=share`;
     if (navigator.share) {
       try {
         await navigator.share({ title: "Make a gratitude board", text: "Try this layout for your year:", url });

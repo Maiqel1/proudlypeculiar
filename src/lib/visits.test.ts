@@ -30,6 +30,7 @@ describe("sourceFrom", () => {
   it("prefers the src tag", () => {
     expect(sourceFrom("ig", "https://google.com/", "proudlypeculiar.org")).toBe("instagram");
     expect(sourceFrom("wa", "", "proudlypeculiar.org")).toBe("whatsapp");
+    expect(sourceFrom("share", "", "proudlypeculiar.org")).toBe("share");
     expect(sourceFrom("Newsletter!", "", "proudlypeculiar.org")).toBe("newsletter");
   });
 

@@ -49,6 +49,7 @@ const SOURCES: Record<string, string> = {
   direct: "Direct or not known",
   instagram: "Instagram",
   whatsapp: "WhatsApp",
+  share: "Shared from the site",
   facebook: "Facebook",
   google: "Google",
   gmail: "Gmail",

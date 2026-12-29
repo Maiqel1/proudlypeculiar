@@ -87,7 +87,7 @@ export function InviteTicket({
 }) {
   const origin = useOrigin();
   const url = `${origin}${invitePath(issue.inviteToken)}`;
-  const wa = `https://wa.me/?text=${encodeURIComponent(inviteMessage(issue, url))}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent(inviteMessage(issue, `${url}?src=wa`))}`;
   return (
     <div>
       <div aria-hidden="true" className="relative z-10 mx-1 h-3 rounded-full bg-ink shadow-[0_3px_0_rgba(11,16,38,.15)]" />
