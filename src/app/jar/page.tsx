@@ -4,8 +4,7 @@ import { JarHome } from "@/features/jar/JarHome";
 import { getSiteClock } from "@/lib/site-clock";
 
 export default async function JarPage() {
-  const { now } = await getSiteClock();
-  const year = new Date(now).getFullYear();
+  const { year } = await getSiteClock();
   return (
     <ToolShell current="jar" dark>
       <Suspense fallback={<div className="flex-1" />}>

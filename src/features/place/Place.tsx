@@ -24,12 +24,14 @@ import type { DateLog } from "@/features/dates/model";
 import { listDates } from "@/features/dates/store";
 import { SessionRefresh } from "@/features/home/SessionRefresh";
 import { SiteFooter, SiteHeader } from "@/features/home/SiteChrome";
+import { splitByYear } from "@/features/jar/model";
 import { useJar } from "@/features/jar/useJar";
 import { usePhotoUrls } from "@/features/photos/store";
 import { cn } from "@/lib/cn";
 import { FEATURES, type FeatureId, type LaunchState } from "@/lib/launch";
 import { pop } from "@/lib/motion";
 import { PAPER } from "@/lib/palette";
+import { useYear } from "@/lib/useYear";
 
 type PlaceProps = { boardYear: number; jarYear: number; launch: Record<FeatureId, LaunchState> };
 
@@ -56,8 +58,10 @@ function useLoaded<T>(key: string | null, load: () => Promise<T>): T | undefined
   return state && state.key === key ? state.value : undefined;
 }
 
-function JarCard({ year }: { year: number }) {
-  const { categories, notes } = useJar();
+function JarCard({ year: serverYear }: { year: number }) {
+  const year = useYear(serverYear);
+  const { categories, notes: allNotes } = useJar();
+  const { thisYear: notes, lastYear } = useMemo(() => splitByYear(allNotes, year), [allNotes, year]);
   const tally = useMemo(() => {
     const counts = new Map<string, number>();
     for (const n of notes ?? []) counts.set(n.categoryId, (counts.get(n.categoryId) ?? 0) + 1);
@@ -86,7 +90,9 @@ function JarCard({ year }: { year: number }) {
             <span className="text-[16px] font-bold text-white/70 lg:text-[18px]">{total === 1 ? "note" : "notes"}</span>
           </p>
           {empty ? (
-            <p className="text-[15px] leading-[1.55] font-medium text-white/75 lg:text-[17px]">Your jar is empty. Start with one good thing.</p>
+            <p className="text-[15px] leading-[1.55] font-medium text-white/75 lg:text-[17px]">
+              {lastYear ? `A fresh jar for ${year}. Your ${lastYear} notes are kept safe in Look back.` : "Your jar is empty. Start with one good thing."}
+            </p>
           ) : (
             <ul aria-label="What's in the jar" className="flex flex-col gap-2">
               {tally.map(({ cat, count }) => (
@@ -104,7 +110,7 @@ function JarCard({ year }: { year: number }) {
         <ButtonLink href="/jar?write=1" variant="white" arrow block="sm" className="sm:flex-1 lg:flex-none">
           {empty ? "Write your first note" : "Write a note"}
         </ButtonLink>
-        {!empty && (
+        {(!empty || lastYear > 0) && (
           <ButtonLink href="/jar/archive" variant="outline-dark" block="sm" className="sm:flex-1 lg:flex-none">
             Look back
           </ButtonLink>

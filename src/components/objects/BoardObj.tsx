@@ -1,8 +1,9 @@
 import { useSvgIds } from "@/lib/svg";
+import { YearNow } from "./YearNow";
 
 type BoardObjProps = { year?: number | string; className?: string };
 
-export function BoardObj({ year = 2026, className }: BoardObjProps) {
+export function BoardObj({ year, className }: BoardObjProps) {
   const id = useSvgIds();
   return (
     <svg
@@ -37,7 +38,7 @@ export function BoardObj({ year = 2026, className }: BoardObjProps) {
         <rect x="96" y="159" width="49" height="30" fill="#F4D7A8" />
         <rect x="55" y="190" width="48" height="24" fill="#fff" />
         <text x="58" y="206" fontFamily="inherit" fontWeight="900" fontSize="10" letterSpacing="-.3" fill="#0B1026">
-          My {year}
+          My {typeof year === "string" ? year : <YearNow fallback={year} board />}
         </text>
         <rect x="104" y="190" width="41" height="24" fill="#7FA0FF" />
         <rect x="78" y="6" width="44" height="14" fill={`url(#${id("tape")})`} transform="rotate(4 100 13)" />

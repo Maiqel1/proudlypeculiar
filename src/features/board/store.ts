@@ -5,7 +5,7 @@ import { uploadLocalPhoto, type PhotoRef } from "@/features/photos/store";
 import { extensionFor } from "@/lib/images";
 import { uploadFile } from "@/lib/storage";
 import { browserClient } from "@/lib/supabase/client";
-import { isBlank, type BoardData } from "./model";
+import { isBlank, pickNewer, type BoardData } from "./model";
 
 const draftKey = (year: number) => `board:draft:${year}`;
 
@@ -45,11 +45,6 @@ export async function loadBoard(year: number, signedIn: boolean): Promise<BoardD
   const [local, remote] = await Promise.all([loadLocalBoard(year), signedIn ? loadRemoteBoard(year) : Promise.resolve(null)]);
   if (local && remote) return pickNewer(local, remote.data);
   return local ?? remote?.data ?? null;
-}
-
-export function pickNewer(local: BoardData, remote: BoardData) {
-  if (isBlank(local)) return remote;
-  return local.updatedAt >= remote.updatedAt ? local : remote;
 }
 
 async function promoteLocalPhotos(data: BoardData, userId: string): Promise<BoardData> {

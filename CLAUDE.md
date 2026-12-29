@@ -16,7 +16,7 @@ Mobile-first: most visitors arrive from Instagram/WhatsApp on mid-range Android 
 - Google sign-in keeps our own button but opens Google's popup (`src/features/auth/GoogleButton.tsx`, Google's code client). `/api/auth/google` swaps the code for an ID token with `GOOGLE_CLIENT_SECRET`, then `signInWithIdToken`, so Google shows our domain, not Supabase's. Blocked popups (in-app browsers) and a missing client ID or secret fall back to the redirect flow. New origins must be added under Authorised JavaScript origins in Google Cloud.
 - Phase 2: `page-flip` (flipbook), `@react-pdf/renderer` (Cover Story PDF, built in the browser with the fonts in `public/fonts/`). Cover Story is sold on WhatsApp (no Paystack until there's a registered business): `src/lib/payments.ts` holds the three options (DIY, DFY Digital, DFY Print) shown as information, one "Get your Cover Story" button that opens Kemi's own wa.link (`ORDER_LINK`, she edits its message herself), and the prefilled unlock message. DIY is a template sold on Nestuge (`DIY_LINK`): people can see the sample but can't create issues on the site any more, and `/cover-story/new` redirects to `DIY_LINK`. Issues made before that still open, and Kemi unlocks them at `/admin/cover-story` (emails in `ADMIN_EMAILS`).
 - Admin, for `ADMIN_EMAILS` only: `/admin` (site stats, numbers only, never note text, photos, labels or private ideas) and `/admin/cover-story` (unlock). Stats come from one Postgres function, `admin_stats(days)`, that only the service role can run. Visits are counted without cookies: `VisitCounter` sends to `/api/hit`, which adds to daily totals in `page_views`. Paths are normalised so no invite tokens or slugs are stored, it only counts on Vercel production, and bots are skipped. Tag shared links with `?src=ig` or `?src=wa`.
-- Hosting: Vercel (free plan until Cover Story charges money). The project is linked to the GitHub repo: every push to `main` deploys to production, so don't also run `vercel deploy`. Changing an env var needs a `vercel redeploy` to take effect.
+- Hosting: Vercel (free plan until Cover Story charges money). The project is linked to the GitHub repo: every push to `main` deploys to production, so don't also run `vercel deploy`. `vercel.json` sends the old proudlypeculiarplace.vercel.app to proudlypeculiar.org. Changing an env var needs a `vercel redeploy` to take effect.
 - Font: Montserrat only, via next/font/google
 
 ## Rendering
@@ -64,12 +64,14 @@ They are mockups, not production code: rebuild them as React components, don't c
 ## Content from the client
 - Gratitude Jar categories: green = God showing up, pink = God using people, yellow = my own plans coming through.
   Users can add up to 6 of their own (name + a paper colour).
+- The jar holds only this year's notes, by the visitor's own clock (`useYear`), so it starts empty on 1 January; earlier years live in Look back. Year tags on the jar and board objects follow the clock too.
 - Solo Date categories: pink = indoor, green = low-budget outdoor, yellow = high-budget outdoor.
   Signed-in people can add their own ideas (`date_ideas.user_id`); only they can pull them. Shared ideas have no user_id.
 
 ## Board export
 Templates are data (`src/features/board/templates.ts`, 1080×1920). The editor renders them as DOM; export redraws the same
 data on a canvas. Never screenshot the DOM. The archive stores board data and a small thumbnail, not the full image.
+One board per person per year, for any year from 2000 (`FIRST_YEAR`), picked from the boards page or the layout picker.
 
 ## Build order
 1. Tokens + Montserrat + layout shell, ui kit, objects, motion presets

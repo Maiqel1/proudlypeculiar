@@ -34,6 +34,11 @@ export function isBlank(board: BoardData) {
   return Object.keys(board.fills).length === 0 && !board.quote.trim();
 }
 
+export function pickNewer(local: BoardData, remote: BoardData) {
+  if (isBlank(local) && !isBlank(remote)) return remote;
+  return local.updatedAt >= remote.updatedAt ? local : remote;
+}
+
 export function tape(board: BoardData, slotId: string, photo: { ref: PhotoRef; width: number; height: number }): BoardData {
   const fill: SlotFill = { photo: photo.ref, pw: photo.width, ph: photo.height, scale: 1, x: 0, y: 0 };
   return { ...board, fills: { ...board.fills, [slotId]: fill } };

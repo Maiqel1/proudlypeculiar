@@ -86,6 +86,17 @@ export function noteYear(iso: string) {
   return new Date(iso).getFullYear();
 }
 
+export function splitByYear(notes: JarNote[] | null, year: number) {
+  if (!notes) return { thisYear: null, lastYear: 0 };
+  let lastYear = 0;
+  const thisYear = notes.filter((n) => {
+    const y = noteYear(n.createdAt);
+    if (y < year && y > lastYear) lastYear = y;
+    return y === year;
+  });
+  return { thisYear, lastYear };
+}
+
 export function daysSince(iso: string, now = Date.now()) {
   return Math.floor((now - new Date(iso).getTime()) / 86_400_000);
 }

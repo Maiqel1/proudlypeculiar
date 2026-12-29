@@ -15,8 +15,9 @@ import { pop } from "@/lib/motion";
 import { signedUrls } from "@/lib/storage";
 import { supabaseConfigured } from "@/lib/supabase/client";
 import { BoardView } from "./BoardView";
-import { boardHref, FIRST_YEAR } from "./params";
+import { boardHref } from "./params";
 import { dropPhotoFromBoard, listArchive, type ArchivedBoard } from "./store";
+import { YearSheet } from "./YearSheet";
 
 const TILTS = [-4, 3, -2, 4];
 
@@ -29,6 +30,7 @@ export function Archive({ currentYear }: { currentYear: number }) {
   const [openPhoto, setOpenPhoto] = useState<PhotoItem | null>(null);
   const [confirm, setConfirm] = useState(false);
   const [signIn, setSignIn] = useState(false);
+  const [pickYear, setPickYear] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -58,8 +60,8 @@ export function Archive({ currentYear }: { currentYear: number }) {
   const urls = usePhotoUrls(refs);
 
   const years = new Set((boards ?? []).map((b) => b.year));
-  const oldest = years.size ? Math.min(...years) : currentYear;
-  const missing = !years.has(currentYear) ? currentYear : oldest - 1 >= FIRST_YEAR ? oldest - 1 : null;
+  const tile =
+    "grid h-[164px] w-[92px] -rotate-2 place-items-center border-[1.5px] border-dashed border-faint text-center text-[12px] leading-snug font-bold text-muted transition-transform duration-200 ease-spring hover:-translate-y-1 lg:h-[250px] lg:w-[140px] lg:text-[14px]";
   const count = bank.items?.length ?? 0;
   const onlyHere = !userId && supabaseConfigured && ((boards?.length ?? 0) > 0 || count > 0);
 
@@ -127,18 +129,28 @@ export function Archive({ currentYear }: { currentYear: number }) {
               </div>
             );
           })}
-          {boards !== null && missing !== null && (
+          {boards !== null && !years.has(currentYear) && (
             <div className="flex flex-none flex-col items-center">
-              <Link
-                href={boardHref("/board", missing, currentYear)}
-                className="grid h-[164px] w-[92px] -rotate-2 place-items-center border-[1.5px] lg:h-[250px] lg:w-[140px] lg:text-[14px] border-dashed border-faint text-center text-[12px] leading-snug font-bold text-muted transition-transform duration-200 ease-spring hover:-translate-y-1"
-              >
+              <Link href={boardHref("/board", currentYear, currentYear)} className={tile}>
                 <span>
-                  {missing}?
+                  {currentYear}?
                   <br />
                   Make one
                 </span>
               </Link>
+              <span className="h-3" />
+              <span className="h-[34px]" />
+            </div>
+          )}
+          {boards !== null && (
+            <div className="flex flex-none flex-col items-center">
+              <button type="button" onClick={() => setPickYear(true)} className={tile}>
+                <span>
+                  Another year?
+                  <br />
+                  Pick one
+                </span>
+              </button>
               <span className="h-3" />
               <span className="h-[34px]" />
             </div>
@@ -254,6 +266,7 @@ export function Archive({ currentYear }: { currentYear: number }) {
       </Sheet>
 
       <SignInSheet open={signIn} onOpenChange={setSignIn} title="Keep them safe" />
+      <YearSheet open={pickYear} onOpenChange={setPickYear} currentYear={currentYear} made={years} />
     </>
   );
 }

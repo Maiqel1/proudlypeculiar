@@ -17,8 +17,8 @@ async function Home(props: HomeProps) {
 }
 
 export default async function HomePage() {
-  const { now, boardYear, launch } = await getSiteClock();
-  const props = { boardYear, jarYear: new Date(now).getFullYear(), launch };
+  const { year, boardYear, launch } = await getSiteClock();
+  const props = { boardYear, jarYear: year, launch };
   return (
     <Suspense fallback={<Landing {...props} />}>
       <Home {...props} />

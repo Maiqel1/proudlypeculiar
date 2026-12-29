@@ -1,6 +1,7 @@
 "use client";
 
-import { loadLocalBoard, loadRemoteBoard, localBoardYears, pickNewer, saveLocalBoard, saveRemoteBoard } from "@/features/board/store";
+import { pickNewer } from "@/features/board/model";
+import { loadLocalBoard, loadRemoteBoard, localBoardYears, saveLocalBoard, saveRemoteBoard } from "@/features/board/store";
 import { listLocal, uploadLocalPhoto } from "@/features/photos/store";
 
 type Task = (userId: string) => Promise<void>;

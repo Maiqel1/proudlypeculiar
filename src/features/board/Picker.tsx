@@ -15,6 +15,7 @@ import { boardHref, useYearParam } from "./params";
 import { PickerHeading } from "./PickerHeading";
 import { loadBoard, saveLocalBoard } from "./store";
 import { TEMPLATES } from "./templates";
+import { YearSheet } from "./YearSheet";
 
 const POSE = {
   center: { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, zIndex: 3 },
@@ -44,6 +45,7 @@ export function Picker({ currentYear }: { currentYear: number }) {
   const [active, setActive] = useState(Math.max(0, sharedIndex));
   const [existing, setExisting] = useState<BoardData | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pickYear, setPickYear] = useState(false);
   const [leaving, startLeaving] = useTransition();
   const n = TEMPLATES.length;
   const t = TEMPLATES[active];
@@ -166,10 +168,16 @@ export function Picker({ currentYear }: { currentYear: number }) {
         <Button variant="ink" size="lg" block onClick={choose} disabled={busy || leaving}>
           {label}
         </Button>
-        <ButtonLink href="/board/archive" variant="link" size="md">
-          Your boards &amp; memory bank
-        </ButtonLink>
+        <div className="flex flex-wrap justify-center gap-x-6">
+          <ButtonLink href="/board/archive" variant="link" size="md">
+            Your boards &amp; memory bank
+          </ButtonLink>
+          <Button variant="link" size="md" onClick={() => setPickYear(true)}>
+            {year === currentYear ? "Another year?" : `Not ${year}?`}
+          </Button>
+        </div>
       </div>
+      <YearSheet open={pickYear} onOpenChange={setPickYear} currentYear={currentYear} />
       {gate.sheet}
     </div>
   );

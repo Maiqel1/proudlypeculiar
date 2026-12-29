@@ -13,9 +13,10 @@ import { pop } from "@/lib/motion";
 import { PAPER } from "@/lib/palette";
 import { supabaseConfigured } from "@/lib/supabase/client";
 import { DESKTOP, PHONE, useMedia } from "@/lib/useMedia";
+import { useYear } from "@/lib/useYear";
 import { useShake } from "@/lib/useShake";
 import { JarStage, useJarSim } from "./JarStage";
-import { categoryColor, type JarNote } from "./model";
+import { categoryColor, splitByYear, type JarNote } from "./model";
 import { NoteReader } from "./NoteReader";
 import { stashPendingNote, takePendingNote } from "./store";
 import { JAR_H, JAR_W } from "./physics";
@@ -57,13 +58,15 @@ function FlyingNote({ flight, color, onDone }: { flight: Flight; color: string; 
   );
 }
 
-export function JarHome({ year }: { year: number }) {
+export function JarHome({ year: serverYear }: { year: number }) {
+  const year = useYear(serverYear);
   const params = useSearchParams();
   const router = useRouter();
   const desktop = useMedia(DESKTOP);
   const phone = useMedia(PHONE);
   const wantsWrite = params.get("write") === "1";
-  const { categories, notes, userId, synced, write, edit, remove, newCategory, retireCategory } = useJar();
+  const { categories, notes: allNotes, userId, synced, write, edit, remove, newCategory, retireCategory } = useJar();
+  const { thisYear: notes, lastYear } = useMemo(() => splitByYear(allNotes, year), [allNotes, year]);
   const gate = useGate();
   const resumeParam = params.get("resume") === "1";
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -245,7 +248,9 @@ export function JarHome({ year }: { year: number }) {
 
   const empty = notes !== null && total === 0;
   const hint = empty
-    ? "Your jar is empty. Start with one good thing."
+    ? lastYear
+      ? `A fresh jar for ${year}. Your ${lastYear} notes are kept safe in Look back.`
+      : "Your jar is empty. Start with one good thing."
     : floater
       ? "One floated up. Tap it to open."
       : justDropped

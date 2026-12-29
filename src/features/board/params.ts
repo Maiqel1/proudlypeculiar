@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 
-export const FIRST_YEAR = 2020;
+export const FIRST_YEAR = 2000;
 
 export function useYearParam(current: number) {
   const raw = Number(useSearchParams().get("year"));

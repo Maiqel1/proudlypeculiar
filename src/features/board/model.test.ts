@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptyBoard, placePhoto, slotOf, tape } from "./model";
+import { emptyBoard, pickNewer, placePhoto, slotOf, tape } from "./model";
 import { TEMPLATES } from "./templates";
 
 const t = TEMPLATES[0];
@@ -24,5 +24,29 @@ describe("placePhoto", () => {
     board = placePhoto(board, c, photo("p1"));
     expect(slotOf(board, photo("p1").ref)).toBe(c);
     expect(slotOf(board, photo("p2").ref)).toBe(a);
+  });
+});
+
+describe("pickNewer", () => {
+  const at = (iso: string, board = emptyBoard(t.id, 2026)) => ({ ...board, updatedAt: iso });
+  const filled = tape(emptyBoard(TEMPLATES[1].id, 2026), TEMPLATES[1].slots[0].id, photo("p1"));
+
+  it("uses the layout just picked when both boards are still empty", () => {
+    const picked = at("2026-12-29T10:00:00Z", emptyBoard(TEMPLATES[0].id, 2026));
+    const saved = at("2026-12-20T10:00:00Z", emptyBoard(TEMPLATES[1].id, 2026));
+    expect(pickNewer(picked, saved)).toBe(picked);
+  });
+
+  it("never lets an empty board on this device hide photos saved online", () => {
+    const blank = at("2026-12-29T10:00:00Z");
+    const saved = at("2026-12-20T10:00:00Z", filled);
+    expect(pickNewer(blank, saved)).toBe(saved);
+  });
+
+  it("otherwise keeps whichever changed last", () => {
+    const older = at("2026-12-20T10:00:00Z", filled);
+    const newer = at("2026-12-21T10:00:00Z", filled);
+    expect(pickNewer(older, newer)).toBe(newer);
+    expect(pickNewer(newer, older)).toBe(newer);
   });
 });

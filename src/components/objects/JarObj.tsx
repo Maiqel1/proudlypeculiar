@@ -1,5 +1,6 @@
 import { PAPER, type PaperColor } from "@/lib/palette";
 import { useSvgIds } from "@/lib/svg";
+import { YearNow } from "./YearNow";
 
 const BODY =
   "M62 62 C34 70 26 92 26 120 L26 200 C26 222 42 232 64 232 L136 232 C158 232 174 222 174 200 L174 120 C174 92 166 70 138 62 Z";
@@ -14,7 +15,7 @@ const PILE: Array<[PaperColor, number, number, number]> = [
 
 type JarObjProps = { year?: number | string; className?: string; label?: string };
 
-export function JarObj({ year = 2026, className, label = "Glass gratitude jar with a gingham lid, full of folded coloured notes" }: JarObjProps) {
+export function JarObj({ year, className, label = "Glass gratitude jar with a gingham lid, full of folded coloured notes" }: JarObjProps) {
   const id = useSvgIds();
   return (
     <svg viewBox="0 0 200 240" className={className} style={{ overflow: "visible", display: "block" }} role="img" aria-label={label}>
@@ -55,7 +56,7 @@ export function JarObj({ year = 2026, className, label = "Glass gratitude jar wi
         <path d="M4 0 H30 L36 8 V40 H-2 V8 Z" fill="#C99A62" stroke="#0B1026" strokeWidth="2.2" />
         <circle cx="17" cy="8" r="3" fill="#FFF8EA" stroke="#0B1026" strokeWidth="1.5" />
         <text x="17" y="30" textAnchor="middle" fontFamily="inherit" fontWeight="800" fontSize="10" fill="#0B1026">
-          {year}
+          {typeof year === "string" ? year : <YearNow fallback={year} />}
         </text>
       </g>
     </svg>

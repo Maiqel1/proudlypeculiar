@@ -8,6 +8,7 @@ import { SignInSheet } from "@/features/auth/SignInSheet";
 import { pop } from "@/lib/motion";
 import { PAPER } from "@/lib/palette";
 import { supabaseConfigured } from "@/lib/supabase/client";
+import { useYear } from "@/lib/useYear";
 import { categoryColor, daysSince, noteDate, noteYear, type JarNote } from "./model";
 import { NoteReader } from "./NoteReader";
 import { loadReminder, saveReminder } from "./store";
@@ -18,10 +19,12 @@ const noop = () => () => {};
 
 const TILTS = [-1.6, 1.2, -0.6, 1.8, -1.1, 0.7];
 
-export function JarArchive({ year }: { year: number }) {
+export function JarArchive({ year: serverYear }: { year: number }) {
+  const year = useYear(serverYear);
   const { categories, notes, userId, edit, remove } = useJar();
   const [filter, setFilter] = useState("all");
-  const [shownYear, setShownYear] = useState(year);
+  const [picked, setPicked] = useState<number | null>(null);
+  const shownYear = picked ?? year;
   const [reading, setReading] = useState<JarNote | null>(null);
   const [signIn, setSignIn] = useState(false);
   const [reminder, setReminder] = useState<boolean | null>(null);
@@ -75,7 +78,7 @@ export function JarArchive({ year }: { year: number }) {
           className="mt-4"
           value={String(shownYear)}
           onChange={(id) => {
-            setShownYear(Number(id));
+            setPicked(Number(id));
             setFilter("all");
           }}
           options={years.map((y) => ({ id: String(y), label: String(y) }))}
