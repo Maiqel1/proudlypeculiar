@@ -82,5 +82,4 @@ One board per person per year, for any year from 2000 (`FIRST_YEAR`), picked fro
 6. Reminder emails, then Solo Date Jar (Jan 14), then Cover Story (late Jan, no payments yet)
 
 ## Open items (from the client)
-- IG handle, Cover Story prices for the three options, the Nestuge link for the DIY template, final "who we are" copy, the Solo Date ideas themselves
-- Confirm the client is @Kemilois (author of the Classic layout)
+- Cover Story prices for the three options, the Nestuge link for the DIY template, final "who we are" copy, the Solo Date ideas themselves
