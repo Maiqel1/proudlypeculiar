@@ -90,7 +90,7 @@ export function Picker({ currentYear }: { currentYear: number }) {
     <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:grid-rows-[1fr_auto_1fr] lg:gap-x-16 lg:pb-12">
       <PickerHeading year={year} />
       <div
-        className="relative -mx-[18px] mt-[18px] h-[390px] overflow-hidden bg-card sm:-mx-8 sm:h-[460px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mx-0 lg:mt-0 lg:h-[min(700px,calc(100dvh_-_150px))] lg:rounded-[32px] lg:border lg:border-line"
+        className="relative -mx-[18px] mt-[18px] h-[390px] overflow-hidden bg-card sm:-mx-8 sm:h-[460px] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mx-0 lg:self-center lg:mt-0 lg:h-[min(700px,calc(100dvh_-_150px))] lg:rounded-[32px] lg:border lg:border-line"
         role="group"
         aria-roledescription="carousel"
         aria-label="Layouts"

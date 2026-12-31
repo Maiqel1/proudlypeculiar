@@ -116,7 +116,7 @@ export function DatesHome() {
           with yourself?
         </h1>
 
-        <div className="mt-2.5 grid h-[min(400px,46dvh)] place-items-center lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:h-[min(620px,calc(100dvh_-_170px))]">
+        <div className="mt-2.5 grid h-[min(400px,46dvh)] place-items-center lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:self-center lg:h-[min(620px,calc(100dvh_-_170px))]">
           <button
             type="button"
             onClick={() => void shakeButton()}

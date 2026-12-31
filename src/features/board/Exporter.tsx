@@ -139,7 +139,7 @@ export function Exporter({ currentYear }: { currentYear: number }) {
           )}
         </div>
 
-        <div className="relative -mx-[18px] mt-[18px] h-[380px] overflow-hidden bg-card sm:-mx-8 sm:h-[440px] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mx-0 lg:mt-0 lg:h-[min(700px,calc(100dvh_-_150px))] lg:rounded-[32px] lg:border lg:border-line">
+        <div className="relative -mx-[18px] mt-[18px] h-[380px] overflow-hidden bg-card sm:-mx-8 sm:h-[440px] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mx-0 lg:self-center lg:mt-0 lg:h-[min(700px,calc(100dvh_-_150px))] lg:rounded-[32px] lg:border lg:border-line">
           {board && (
             <motion.div
               className="absolute top-10 left-1/2 -ml-[88px] w-[176px] bg-white p-1 shadow-[0_10px_24px_rgba(11,16,38,.16)] sm:-ml-[100px] sm:w-[200px] lg:top-[7%] lg:-ml-[150px] lg:w-[300px]"
