@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" intro="What we keep, why we keep it, and how to get rid of it." updated="Last updated 22 December 2026">
+    <LegalPage title="Privacy" intro="What we keep, why we keep it, and how to get rid of it." updated="Last updated 31 December 2026">
       <Section title="The short version">
         <p>
           We keep only what the tools need to work. We don&apos;t sell your data, show ads or use tracking cookies. Your notes, photos and
@@ -49,7 +49,15 @@ export default function PrivacyPage() {
       <Section title="Emails">
         <p>
           If you ask us to tell you when a tool opens, we keep your email for that and write when it opens. If you turn on reminders, we
-          email you once a week. Every email has a link to stop them.
+          email you once a week. If you have an account, we also send our newsletter now and then. Every email has a link to stop
+          them.
+        </p>
+      </Section>
+
+      <Section title="Asking for help">
+        <p>
+          If you write to us through the help form, we keep your message, your email, the page you were on and the kind of phone and
+          browser you used, so we can answer you. We reply by email.
         </p>
       </Section>
 

@@ -22,9 +22,6 @@ export function Hero({ actions }: { actions: ReactNode }) {
         <div className="flex min-w-0 flex-[0_1_400px] flex-col gap-6">
           <p className="text-[16px] leading-relaxed font-medium text-white/80 lg:text-[clamp(17px,1.6vw,20px)] lg:text-white/[.82]">
             {SITE.intro}
-            <span className="mt-3 block text-[14px] font-semibold text-white/55 lg:text-[15px]">
-              For the peculiar people, {SITE.verse}.
-            </span>
           </p>
           <div className="flex flex-wrap gap-3">{actions}</div>
         </div>

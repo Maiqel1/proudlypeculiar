@@ -15,6 +15,9 @@ export function SiteFooter() {
         <Wordmark withPlace className="hidden lg:inline" />
       </span>
       <nav aria-label="About this site" className="-my-3 flex flex-wrap items-center gap-x-6 text-[12px] font-semibold text-muted lg:text-[13px]">
+        <Link href="/help" className="inline-flex min-h-11 items-center hover:text-ink">
+          Help
+        </Link>
         <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-ink">
           Privacy
         </Link>

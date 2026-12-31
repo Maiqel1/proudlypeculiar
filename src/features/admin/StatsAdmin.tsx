@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { FilterTabs } from "@/components/ui/Chips";
-import { ArrowRight } from "@/components/ui/icons";
 import { useSession } from "@/features/auth/session";
 import { TEMPLATES } from "@/features/board/templates";
 import { cn } from "@/lib/cn";
@@ -153,16 +151,12 @@ export function StatsAdmin() {
   const byWeek = (s?.days ?? 0) > 31;
 
   return (
-    <section className="flex flex-col gap-6 pt-4 pb-16 lg:pt-10">
+    <section className="flex flex-col gap-6 pt-6 pb-16 lg:pt-8">
       <div className="flex flex-col gap-3">
         <h1 className="display text-[40px] sm:text-[52px] lg:text-[64px]">Site stats</h1>
         <p className="max-w-[60ch] text-[15px] leading-[1.55] font-medium text-muted">
           Numbers only. Nobody&apos;s notes, photos or date logs show up here. Days run on Lagos time.
         </p>
-        <Link href="/admin/cover-story" className="inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-extrabold text-accent">
-          Unlock Cover Story issues
-          <ArrowRight size={16} />
-        </Link>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">

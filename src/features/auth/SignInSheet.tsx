@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Turnstile, turnstileEnabled } from "@/components/Turnstile";
 import { Button } from "@/components/ui/Button";
@@ -19,6 +21,7 @@ type SignInSheetProps = {
 };
 
 export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason, next: nextPath, onSignedIn }: SignInSheetProps) {
+  const router = useRouter();
   const [step, setStep] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -201,6 +204,19 @@ export function SignInSheet({ open, onOpenChange, title = "Keep it safe", reason
             Use a different email
           </Button>
         </form>
+      )}
+      {supabaseConfigured && (
+        <Link
+          href="/help"
+          onClick={(e) => {
+            e.preventDefault();
+            close(false);
+            router.push(`/help?from=${encodeURIComponent(window.location.pathname)}`);
+          }}
+          className="mt-3 inline-flex min-h-11 items-center justify-center self-center text-[13px] font-bold text-muted underline-offset-4 hover:underline"
+        >
+          Trouble signing in? Get help
+        </Link>
       )}
     </Sheet>
   );
