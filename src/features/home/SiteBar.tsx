@@ -9,6 +9,7 @@ import { MagazineObj } from "@/components/objects/MagazineObj";
 import { ChevronDown, Instagram } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { Wordmark } from "@/components/ui/Wordmark";
+import { useIsAdmin } from "@/features/admin/useIsAdmin";
 import { SignInSheet } from "@/features/auth/SignInSheet";
 import { useSession } from "@/features/auth/session";
 import { cn } from "@/lib/cn";
@@ -28,15 +29,17 @@ const OBJECTS: Record<FeatureId, ReactNode> = {
 type SiteBarProps = {
   current?: FeatureId;
   dark?: boolean;
+  inAdmin?: boolean;
   className?: string;
 };
 
-export function SiteBar({ current, dark = false, className }: SiteBarProps) {
+export function SiteBar({ current, dark = false, inAdmin = false, className }: SiteBarProps) {
   const [open, setOpen] = useState(false);
   const [now, setNow] = useState(0);
   const [signIn, setSignIn] = useState(false);
   const session = useSession();
   const out = supabaseConfigured && session.status === "out";
+  const admin = useIsAdmin();
   const signInButton = (
     <button
       type="button"
@@ -80,6 +83,19 @@ export function SiteBar({ current, dark = false, className }: SiteBarProps) {
             </Link>
           );
         })}
+        {admin && (
+          <Link
+            href="/admin"
+            aria-current={inAdmin ? "page" : undefined}
+            className={cn(
+              "flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold transition-[color,transform] duration-200 ease-spring hover:-translate-y-0.5",
+              inAdmin && (dark ? "bg-white font-bold text-ink" : "bg-ink font-bold text-white"),
+              !inAdmin && (dark ? "text-white/80 hover:text-white" : "text-ink hover:text-accent"),
+            )}
+          >
+            Admin
+          </Link>
+        )}
         <a
           href={instagramUrl()}
           target="_blank"
@@ -173,6 +189,16 @@ export function SiteBar({ current, dark = false, className }: SiteBarProps) {
             Instagram
           </a>
         </div>
+        {admin && (
+          <Link
+            href="/admin"
+            onClick={() => setOpen(false)}
+            aria-current={inAdmin ? "page" : undefined}
+            className="mt-2.5 flex min-h-12 w-full items-center justify-center rounded-full border border-line text-[14px] font-extrabold"
+          >
+            Admin
+          </Link>
+        )}
       </Sheet>
       <SignInSheet
         open={signIn}

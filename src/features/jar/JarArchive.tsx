@@ -1,16 +1,17 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { FilterTabs } from "@/components/ui/Chips";
 import { SignInSheet } from "@/features/auth/SignInSheet";
-import { pop } from "@/lib/motion";
+import { settle } from "@/lib/motion";
 import { PAPER } from "@/lib/palette";
 import { supabaseConfigured } from "@/lib/supabase/client";
 import { useYear } from "@/lib/useYear";
 import { categoryColor, daysSince, noteDate, noteYear, type JarNote } from "./model";
 import { NoteReader } from "./NoteReader";
+import { Shelf } from "./Shelf";
 import { loadReminder, saveReminder } from "./store";
 import { useJar } from "./useJar";
 
@@ -28,6 +29,7 @@ export function JarArchive({ year: serverYear }: { year: number }) {
   const [reading, setReading] = useState<JarNote | null>(null);
   const [signIn, setSignIn] = useState(false);
   const [reminder, setReminder] = useState<boolean | null>(null);
+  const opened = useRef<HTMLElement>(null);
   const now = useSyncExternalStore(
     noop,
     () => Math.floor(Date.now() / 3_600_000) * 3_600_000,
@@ -43,11 +45,14 @@ export function JarArchive({ year: serverYear }: { year: number }) {
     };
   }, [userId]);
 
-  const years = useMemo(() => {
-    const set = new Set((notes ?? []).map((n) => noteYear(n.createdAt)));
-    set.add(year);
-    return [...set].sort((a, b) => b - a);
-  }, [notes, year]);
+  const shelf = useMemo(() => {
+    const byYear = new Map<number, string[]>([[year, []]]);
+    for (const n of [...(notes ?? [])].reverse()) {
+      const y = noteYear(n.createdAt);
+      byYear.set(y, [...(byYear.get(y) ?? []), categoryColor(categories, n.categoryId)]);
+    }
+    return [...byYear.entries()].sort((a, b) => b[0] - a[0]).map(([y, papers]) => ({ year: y, papers }));
+  }, [notes, year, categories]);
 
   const inYear = useMemo(() => (notes ?? []).filter((n) => noteYear(n.createdAt) === shownYear), [notes, shownYear]);
   const usedIds = new Set(inYear.map((n) => n.categoryId));
@@ -61,6 +66,15 @@ export function JarArchive({ year: serverYear }: { year: number }) {
   const showNudge = notes !== null && now > 0 && (notes.length === 0 || (gap !== null && gap >= NUDGE_DAYS));
   const onlyHere = !userId && supabaseConfigured && (notes?.length ?? 0) > 0;
 
+  function openJar(y: number) {
+    setPicked(y);
+    setFilter("all");
+    const el = opened.current;
+    if (!el || el.getBoundingClientRect().top < window.innerHeight - 160) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  }
+
   async function toggleReminder() {
     if (!userId || reminder === null) return;
     const next = !reminder;
@@ -70,20 +84,12 @@ export function JarArchive({ year: serverYear }: { year: number }) {
 
   return (
     <>
-      <h1 className="display mt-2 text-[40px] sm:text-[52px] lg:text-[76px]">Your {shownYear} jar</h1>
+      <h1 className="display mt-2 text-[40px] sm:text-[52px] lg:text-[76px]">Your shelf</h1>
+      <p className="mt-3 max-w-[460px] text-[15px] leading-[1.5] font-medium text-muted lg:text-[17px]">
+        A jar for every year. Tap one to open it.
+      </p>
 
-      {years.length > 1 && (
-        <FilterTabs
-          label="Year"
-          className="mt-4"
-          value={String(shownYear)}
-          onChange={(id) => {
-            setPicked(Number(id));
-            setFilter("all");
-          }}
-          options={years.map((y) => ({ id: String(y), label: String(y) }))}
-        />
-      )}
+      <Shelf className="mt-6 lg:mt-8" years={shelf} value={shownYear} onPick={openJar} />
 
       {showNudge && (
         <div className="mt-5 flex items-center justify-between gap-3 rounded-[20px] border border-line bg-card px-4 py-3.5 motion-safe:animate-nudge lg:max-w-[640px]">
@@ -108,18 +114,27 @@ export function JarArchive({ year: serverYear }: { year: number }) {
         </div>
       )}
 
-      <FilterTabs label="Filter by colour" className="mt-6 pb-1" options={tabs} value={filter} onChange={setFilter} />
+      <section ref={opened} aria-labelledby="open-jar" className="scroll-mt-6 pt-10 lg:pt-14">
+        <h2 id="open-jar" className="display text-[34px] sm:text-[44px] lg:text-[56px]">
+          Your {shownYear} jar
+        </h2>
+        <p className="mt-2 text-[15px] font-semibold text-muted">
+          {notes === null ? "Opening…" : inYear.length === 0 ? "Nothing in this one yet." : `${inYear.length} good ${inYear.length === 1 ? "thing" : "things"}, kept.`}
+        </p>
+
+        <FilterTabs label="Filter by colour" className="mt-5 pb-1" options={tabs} value={filter} onChange={setFilter} />
+      </section>
 
       <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence mode="popLayout">
           {list.map((n, i) => (
             <motion.li
               key={n.id}
               layout
-              initial={{ opacity: 0, scale: 0.9, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.6, y: -56, rotate: i % 2 ? 14 : -14 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              transition={pop}
+              transition={{ ...settle, delay: Math.min(i, 18) * 0.035, opacity: { duration: 0.12, delay: Math.min(i, 18) * 0.035 } }}
             >
               <button
                 type="button"

@@ -16,7 +16,7 @@ export type AdminTab = (typeof TABS)[number]["id"];
 
 export function AdminFrame({ current, children }: { current: AdminTab; children: ReactNode }) {
   return (
-    <ToolShell>
+    <ToolShell inAdmin>
       <SignedInOnly title="Admin" reason="Sign in with the admin email to run the site." object={<JarObj className="h-auto w-full" />}>
         <nav aria-label="Admin" className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pt-4 lg:pt-8">
           {TABS.map((t) => (
