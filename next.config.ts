@@ -7,8 +7,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
+        loaders: [require.resolve("./loaders/old-safari-css.cjs"), "@tailwindcss/turbopack"],
         as: "*.css",
+      },
+      "**/node_modules/@react-pdf/textkit/lib/textkit.js": {
+        loaders: [require.resolve("./loaders/textkit-no-lookbehind.cjs")],
       },
     },
   },

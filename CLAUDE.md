@@ -19,6 +19,8 @@ Mobile-first: most visitors arrive from Instagram/WhatsApp on mid-range Android 
 - Hosting: Vercel (free plan until Cover Story charges money). The project is linked to the GitHub repo: every push to `main` deploys to production, so don't also run `vercel deploy`. `vercel.json` sends the old proudlypeculiarplace.vercel.app to proudlypeculiar.org. Changing an env var needs a `vercel redeploy` to take effect.
 - Font: Montserrat only, via next/font/google
 
+- Old iPhones: built for iOS 15+ (`browserslist` in package.json). `loaders/` flattens CSS layers and adds vh fallbacks for Safari before 15.4, and swaps a regex lookbehind in `@react-pdf/textkit` (Safari before 16.4 can't parse it). Check new dependencies for lookbehind and class static blocks.
+
 ## Rendering
 Pages are static shells. Personal data loads in the browser through the Supabase client, protected by RLS.
 Server code is for route handlers (waitlist, cron, Cover Story letters and public reads) and anything that needs a secret.
